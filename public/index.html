@@ -3,13 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>متجر sexse الأسطوري للألعاب</title>
+  <title>متجر sexse للألعاب</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Tajawal:wght@500;700;800&display=swap"
     rel="stylesheet"
   />
+  <!-- سكربت Google AdSense الرسمي: استبدل ca-pub-XXXXXXXXXXXXXXXX بمعرف ناشر AdSense الخاص بك -->
+  <script
+    async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+    crossorigin="anonymous"
+  ></script>
   <style>
     :root {
       --bg: #070b14;
@@ -77,10 +83,7 @@
     body {
       margin: 0;
       font-size: var(--font-size);
-      background:
-        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.1), transparent 38%),
-        radial-gradient(circle at 85% 5%, rgba(34, 197, 94, 0.08), transparent 36%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
     }
@@ -89,8 +92,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      backdrop-filter: blur(14px);
-      background: rgba(14, 22, 40, 0.86);
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
       padding: 12px 20px;
       display: flex;
@@ -100,24 +102,20 @@
       gap: 12px;
     }
 
-    body.theme-light .topbar {
-      background: rgba(255, 255, 255, 0.9);
-    }
-
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
       font-weight: 700;
-      font-size: 1.18rem;
+      font-size: 1.15rem;
     }
 
-    .badge-legend {
-      background: linear-gradient(135deg, var(--primary), var(--success));
+    .badge-pro {
+      background: var(--primary);
       color: var(--primary-ink);
       padding: 2px 10px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 700;
     }
 
@@ -148,7 +146,6 @@
 
     button:hover,
     .btn:hover {
-      transform: translateY(-1px);
       background: var(--surface-3);
     }
 
@@ -190,37 +187,18 @@
     }
 
     .container {
-      max-width: 1220px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 18px 16px 48px;
     }
 
-    /* إعلانات لطيفة */
-    .soft-ad {
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.11), rgba(34, 197, 94, 0.08));
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: var(--radius);
-      padding: 10px 14px;
+    .adsense-slot {
       margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.88rem;
+      min-height: 12px;
     }
 
-    .soft-ad.hidden {
+    .adsense-slot.hidden {
       display: none;
-    }
-
-    .ad-tag {
-      background: rgba(56, 189, 248, 0.2);
-      color: var(--primary);
-      padding: 2px 8px;
-      border-radius: 7px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      margin-left: 8px;
     }
 
     .main-tabs {
@@ -249,26 +227,25 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
     }
 
     .store-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
       gap: 14px;
     }
 
     .game-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 15px;
+      border-radius: 14px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
 
     .game-thumb {
-      height: 140px;
+      height: 138px;
       background: var(--surface-3);
       display: flex;
       align-items: center;
@@ -311,7 +288,7 @@
 
     .builder-layout {
       display: grid;
-      grid-template-columns: minmax(320px, 1fr) minmax(340px, 1.15fr);
+      grid-template-columns: minmax(310px, 1fr) minmax(330px, 1.15fr);
       gap: 18px;
     }
 
@@ -350,10 +327,9 @@
       font-family: "JetBrains Mono", monospace;
       direction: ltr;
       text-align: left;
-      min-height: 250px;
+      min-height: 240px;
       resize: vertical;
-      line-height: 1.5;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
     }
 
     input[type="range"] {
@@ -376,7 +352,6 @@
       gap: 10px;
     }
 
-    /* أدوات المكعبات */
     .palette {
       display: flex;
       flex-wrap: wrap;
@@ -451,12 +426,11 @@
       color: var(--danger);
     }
 
-    /* نافذة الإعدادات الأسطورية */
+    /* نافذة الإعدادات */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.74);
-      backdrop-filter: blur(5px);
+      background: rgba(2, 6, 23, 0.75);
       display: none;
       align-items: center;
       justify-content: center;
@@ -470,7 +444,7 @@
 
     .settings-box {
       width: 100%;
-      max-width: 650px;
+      max-width: 640px;
       max-height: 88vh;
       overflow-y: auto;
       background: var(--surface);
@@ -549,28 +523,32 @@
   <header class="topbar">
     <div class="brand">
       <span>متجر sexse</span>
-      <span class="badge-legend">الإصدار الأسطوري</span>
+      <span class="badge-pro">v5.0</span>
     </div>
 
     <div class="nav-right" id="authHeader">
       <a class="btn btn-google" href="/auth/google">دخول عبر Google</a>
-      <button onclick="openSettings()"> الإعدادات</button>
+      <button type="button" id="openSettingsBtn"> الإعدادات</button>
     </div>
   </header>
 
   <main class="container">
-    <div class="soft-ad" id="topBannerAd">
-      <div>
-        <span class="ad-tag">إعلان لطيف</span>
-        <span>ابنِ مرحلتك بالمكعبات والفخاخ أو اكتب لعبتك بـ HTML وارفع صورتها من جهازك!</span>
-      </div>
-      <button onclick="dismissAd('topBannerAd')">إخفاء</button>
+    <!-- وحدة إعلانية حقيقية لـ Google AdSense -->
+    <div class="adsense-slot" id="topAdSlot">
+      <ins
+        class="adsbygoogle"
+        style="display:block"
+        data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+        data-ad-slot="1111111111"
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      ></ins>
     </div>
 
     <div class="main-tabs">
-      <button class="tab-btn active" onclick="openTab('viewStore', this)"> المتجر</button>
-      <button class="tab-btn" onclick="openTab('viewSnake', this)"> لعبة الثعبان</button>
-      <button class="tab-btn" onclick="openTab('viewBuilder', this)"> صانع الألعاب (مكعبات + HTML)</button>
+      <button type="button" class="tab-btn active" data-tab="viewStore"> المتجر</button>
+      <button type="button" class="tab-btn" data-tab="viewSnake"> لعبة الثعبان</button>
+      <button type="button" class="tab-btn" data-tab="viewBuilder"> صانع الألعاب (مكعبات + HTML)</button>
     </div>
 
     <!-- المتجر -->
@@ -580,12 +558,15 @@
         <div class="store-grid" id="storeCards"></div>
       </div>
 
-      <div class="soft-ad" id="bottomBannerAd" style="margin-top:16px; margin-bottom:0;">
-        <div>
-          <span class="ad-tag">إعلان خفيف</span>
-          <span>خط IBM Plex Sans Arabic والثيمات الداكنة والفاتحة جاهزة في نافذة الإعدادات.</span>
-        </div>
-        <button onclick="dismissAd('bottomBannerAd')">إخفاء</button>
+      <div class="adsense-slot" id="bottomAdSlot" style="margin-top:16px; margin-bottom:0;">
+        <ins
+          class="adsbygoogle"
+          style="display:block"
+          data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+          data-ad-slot="2222222222"
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        ></ins>
       </div>
     </section>
 
@@ -599,11 +580,11 @@
           </div>
           <canvas id="snCanvas" width="380" height="360"></canvas>
           <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
-            <button class="btn-primary" onclick="startSnakeGame()"> إعادة تشغيل</button>
-            <button onclick="setSnDir(0,-1)"> أعلى</button>
-            <button onclick="setSnDir(0,1)"> أسفل</button>
-            <button onclick="setSnDir(-1,0)"> يسار</button>
-            <button onclick="setSnDir(1,0)"> يمين</button>
+            <button type="button" class="btn-primary" id="snakeRestartBtn"> إعادة تشغيل</button>
+            <button type="button" data-sdir="0,-1"> أعلى</button>
+            <button type="button" data-sdir="0,1"> أسفل</button>
+            <button type="button" data-sdir="-1,0"> يسار</button>
+            <button type="button" data-sdir="1,0"> يمين</button>
           </div>
         </div>
       </div>
@@ -615,7 +596,7 @@
         <div>
           <strong> النشر في المتجر يتطلب تسجيل الدخول بحساب Google</strong>
           <div style="color:var(--muted); font-size:0.86rem;">
-            ابنِ مرحلتك بالمكعبات أو اكتب كود HTML بحرية، وعند الحفظ سجّل بحساب Google.
+            جرب المكعبات أو كود HTML بحرية، وعند النشر سجل بحساب Google.
           </div>
         </div>
         <a class="btn btn-google" href="/auth/google">دخول عبر Google</a>
@@ -627,12 +608,12 @@
 
           <div class="field">
             <label>اسم اللعبة</label>
-            <input type="text" id="gTitle" placeholder="مثال: قلعة المكعبات الذهبية" />
+            <input type="text" id="gTitle" placeholder="مثال: قلعة المكعبات" />
           </div>
 
           <div class="field">
-            <label>صورة غلاف اللعبة من ملفات جهازك (بدون رابط)</label>
-            <input type="file" id="gCoverFile" accept="image/*" onchange="handleLocalImage(event)" />
+            <label>صورة اللعبة من ملفات جهازك (بدون رابط)</label>
+            <input type="file" id="gCoverFile" accept="image/*" />
             <div id="coverPreviewWrap" style="display:none; margin-top:8px;">
               <img id="coverPreviewImg" alt="معاينة الصورة" style="max-height:95px; border-radius:10px; border:1px solid var(--border);" />
             </div>
@@ -641,7 +622,7 @@
           <div class="two-col">
             <div class="field">
               <label>نظام الصنع</label>
-              <select id="gMode" onchange="switchBuilderMode()">
+              <select id="gMode">
                 <option value="blocks"> عالم المكعبات والمنصات</option>
                 <option value="html"> كود HTML مخصص</option>
               </select>
@@ -652,16 +633,15 @@
             </div>
           </div>
 
-          <!-- خيارات عالم المكعبات -->
           <div id="blockOptionsArea">
             <div class="two-col">
               <div class="field">
                 <label>سرعة اللاعب: <strong id="lblSpeed">4.5</strong></label>
-                <input type="range" id="gSpeed" min="2" max="9" step="0.5" value="4.5" oninput="document.getElementById('lblSpeed').textContent=this.value" />
+                <input type="range" id="gSpeed" min="2" max="9" step="0.5" value="4.5" />
               </div>
               <div class="field">
                 <label>قوة القفز: <strong id="lblJump">10.5</strong></label>
-                <input type="range" id="gJump" min="6" max="16" step="0.5" value="10.5" oninput="document.getElementById('lblJump').textContent=this.value" />
+                <input type="range" id="gJump" min="6" max="16" step="0.5" value="10.5" />
               </div>
             </div>
 
@@ -677,33 +657,32 @@
             </div>
 
             <div class="field">
-              <label>اختر نوع المكعب ثم اضغط أو اسحب داخل اللوحة للرسم:</label>
+              <label>اختر نوع المكعب وارسم في اللوحة:</label>
               <div class="palette">
-                <button type="button" class="tool-btn active" onclick="selectTile(1, this)"> جدار صلب</button>
-                <button type="button" class="tool-btn" onclick="selectTile(2, this)"> فخ أحمر</button>
-                <button type="button" class="tool-btn" onclick="selectTile(3, this)"> نجمة ذهبية</button>
-                <button type="button" class="tool-btn" onclick="selectTile(4, this)"> بوابة الفوز</button>
-                <button type="button" class="tool-btn" onclick="selectTile(5, this)"> نقطة البداية</button>
-                <button type="button" class="tool-btn" onclick="selectTile(0, this)"> ممحاة</button>
+                <button type="button" class="tool-btn active" data-tile="1"> جدار صلب</button>
+                <button type="button" class="tool-btn" data-tile="2"> فخ أحمر</button>
+                <button type="button" class="tool-btn" data-tile="3"> نجمة ذهبية</button>
+                <button type="button" class="tool-btn" data-tile="4"> بوابة الفوز</button>
+                <button type="button" class="tool-btn" data-tile="5"> نقطة البداية</button>
+                <button type="button" class="tool-btn" data-tile="0"> ممحاة</button>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" onclick="resetDefaultGrid()">إرجاع المرحلة الافتراضية</button>
-                <button type="button" onclick="clearGrid()">تفريغ المرحلة</button>
+                <button type="button" id="resetGridBtn">إرجاع المرحلة الافتراضية</button>
+                <button type="button" id="clearGridBtn">تفريغ المرحلة</button>
               </div>
             </div>
           </div>
 
-          <!-- خيارات كود HTML -->
           <div id="htmlOptionsArea" style="display:none;">
             <div class="field">
-              <label>اكتب كود HTML للعبتك هنا:</label>
+              <label>كود HTML للعبتك:</label>
               <textarea id="gHtmlCode" class="code-editor"></textarea>
             </div>
           </div>
 
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
-            <button class="btn-primary" onclick="runBuilderPreview()"> تشغيل ومعاينة</button>
-            <button class="btn-success" onclick="publishToStore()"> حفظ ونشر في المتجر</button>
+            <button type="button" class="btn-primary" id="runPreviewBtn"> تشغيل ومعاينة</button>
+            <button type="button" class="btn-success" id="publishGameBtn"> حفظ ونشر في المتجر</button>
           </div>
 
           <div id="builderFeedback" class="status-line"></div>
@@ -712,7 +691,6 @@
         <div class="card">
           <h2 style="margin-top:0; margin-bottom:12px;">ساحة اللعب والمعاينة</h2>
 
-          <!-- معاينة المكعبات -->
           <div id="blocksStageContainer" class="stage-wrap">
             <div class="hud">
               <span>النجوم: <strong id="blkStars">0</strong></span>
@@ -720,14 +698,13 @@
             </div>
             <canvas id="blocksCanvas" width="448" height="320"></canvas>
             <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
-              <button onmousedown="keysState.left=true" onmouseup="keysState.left=false" ontouchstart="keysState.left=true" ontouchend="keysState.left=false"> يسار</button>
-              <button onclick="jumpBlockPlayer()"> قفز (Space)</button>
-              <button onmousedown="keysState.right=true" onmouseup="keysState.right=false" ontouchstart="keysState.right=true" ontouchend="keysState.right=false"> يمين</button>
-              <button class="btn-primary" onclick="resetBlockPlayer()"> إعادة المحاولة</button>
+              <button type="button" id="btnMoveLeft"> يسار</button>
+              <button type="button" id="btnJump"> قفز (Space)</button>
+              <button type="button" id="btnMoveRight"> يمين</button>
+              <button type="button" class="btn-primary" id="btnResetPlayer"> إعادة المحاولة</button>
             </div>
           </div>
 
-          <!-- معاينة HTML -->
           <div id="htmlStageContainer" style="display:none;">
             <iframe id="htmlFrame" class="html-runner" sandbox="allow-scripts"></iframe>
           </div>
@@ -736,30 +713,29 @@
     </section>
   </main>
 
-  <!-- نافذة الإعدادات الأسطورية -->
+  <!-- نافذة الإعدادات -->
   <div class="modal-overlay" id="settingsModal">
     <div class="settings-box">
       <div class="settings-head">
-        <h3 style="margin:0;"> إعدادات المنصة الأسطورية</h3>
-        <button onclick="closeSettings()">✕</button>
+        <h3 style="margin:0;"> إعدادات المنصة</h3>
+        <button type="button" id="closeSettingsBtn">✕</button>
       </div>
 
       <div class="s-nav">
-        <button class="s-nav-btn active" onclick="openSettingsTab('paneTheme', this)"> الثيمات (داكن/فاتح)</button>
-        <button class="s-nav-btn" onclick="openSettingsTab('paneFonts', this)"> الخطوط (IBM)</button>
-        <button class="s-nav-btn" onclick="openSettingsTab('paneGame', this)"> اللعب والصوت</button>
-        <button class="s-nav-btn" onclick="openSettingsTab('paneAds', this)"> الإعلانات والحساب</button>
+        <button type="button" class="s-nav-btn active" data-spane="paneTheme"> الثيمات</button>
+        <button type="button" class="s-nav-btn" data-spane="paneFonts"> الخطوط (IBM)</button>
+        <button type="button" class="s-nav-btn" data-spane="paneGame"> اللعب والصوت</button>
+        <button type="button" class="s-nav-btn" data-spane="paneAds"> الإعلانات والحساب</button>
       </div>
 
-      <!-- الثيمات -->
       <div id="paneTheme" class="s-section active">
         <div class="s-item-block">
           <strong>اختر ثيم الواجهة:</strong>
           <div class="theme-pills">
-            <button type="button" onclick="setTheme('dark')"> داكن أسطوري</button>
-            <button type="button" onclick="setTheme('light')"> فاتح ناصع</button>
-            <button type="button" onclick="setTheme('cyber')"> سايبربانك</button>
-            <button type="button" onclick="setTheme('emerald')"> زمرّدي</button>
+            <button type="button" data-theme="dark"> داكن</button>
+            <button type="button" data-theme="light"> فاتح</button>
+            <button type="button" data-theme="cyber"> سايبربانك</button>
+            <button type="button" data-theme="emerald"> زمرّدي</button>
           </div>
         </div>
 
@@ -767,19 +743,18 @@
           <label style="display:block; font-weight:700; margin-bottom:6px;">
             حواف البطاقات والأزرار: <strong id="lblRadius">16px</strong>
           </label>
-          <input type="range" id="cfgRadius" min="6" max="26" value="16" oninput="saveAndApplySettings()" />
+          <input type="range" id="cfgRadius" min="6" max="26" value="16" />
         </div>
       </div>
 
-      <!-- الخطوط -->
       <div id="paneFonts" class="s-section">
         <div class="s-item-block">
           <label style="display:block; font-weight:700; margin-bottom:6px;">خط الموقع:</label>
-          <select id="cfgFont" onchange="saveAndApplySettings()">
+          <select id="cfgFont">
             <option value='"IBM Plex Sans Arabic", "Cairo", sans-serif'>IBM Plex Sans Arabic (الأساسي)</option>
-            <option value='"Cairo", sans-serif'>Cairo (كايرو عريض)</option>
-            <option value='"Tajawal", sans-serif'>Tajawal (تجوال ناعم)</option>
-            <option value='"JetBrains Mono", monospace'>JetBrains Mono (خط برمجي)</option>
+            <option value='"Cairo", sans-serif'>Cairo (كايرو)</option>
+            <option value='"Tajawal", sans-serif'>Tajawal (تجوال)</option>
+            <option value='"JetBrains Mono", monospace'>JetBrains Mono (برمجي)</option>
           </select>
           <div class="font-demo">
             معاينة مباشرة: أهلاً بك في متجر sexse لصناعة ألعاب المكعبات و HTML — 12345
@@ -790,36 +765,34 @@
           <label style="display:block; font-weight:700; margin-bottom:6px;">
             حجم الخط: <strong id="lblFontSize">15px</strong>
           </label>
-          <input type="range" id="cfgFontSize" min="13" max="20" value="15" oninput="saveAndApplySettings()" />
+          <input type="range" id="cfgFontSize" min="13" max="20" value="15" />
         </div>
 
         <div class="s-item-block">
           <label style="display:block; font-weight:700; margin-bottom:6px;">
             تباعد الأسطر: <strong id="lblLineHeight">1.65</strong>
           </label>
-          <input type="range" id="cfgLineHeight" min="1.3" max="2.1" step="0.05" value="1.65" oninput="saveAndApplySettings()" />
+          <input type="range" id="cfgLineHeight" min="1.3" max="2.1" step="0.05" value="1.65" />
         </div>
       </div>
 
-      <!-- اللعب والصوت -->
       <div id="paneGame" class="s-section">
         <div class="s-item">
-          <span>المؤثرات الصوتية عند القفز وجمع النجوم</span>
-          <input type="checkbox" id="cfgSound" checked onchange="saveAndApplySettings()" />
+          <span>المؤثرات الصوتية</span>
+          <input type="checkbox" id="cfgSound" checked />
         </div>
         <div class="s-item-block">
           <label style="display:block; font-weight:700; margin-bottom:6px;">
             حجم ساحة اللعب: <strong id="lblStageScale">100%</strong>
           </label>
-          <input type="range" id="cfgScale" min="80" max="110" value="100" oninput="saveAndApplySettings()" />
+          <input type="range" id="cfgScale" min="80" max="110" value="100" />
         </div>
       </div>
 
-      <!-- الإعلانات والحساب -->
       <div id="paneAds" class="s-section">
         <div class="s-item">
-          <span>إظهار الإعلانات الخفيفة اللطيفة</span>
-          <input type="checkbox" id="cfgAds" checked onchange="saveAndApplySettings()" />
+          <span>إظهار وحدات Google AdSense</span>
+          <input type="checkbox" id="cfgAds" checked />
         </div>
         <div class="s-item-block">
           <div id="settingsUserText" style="font-weight:700; margin-bottom:8px;">غير مسجل الدخول</div>
@@ -828,275 +801,26 @@
       </div>
 
       <div style="display:flex; justify-content:space-between; gap:8px; margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
-        <button onclick="resetSettingsToDefault()">↺ استعادة الافتراضي</button>
-        <button class="btn-primary" onclick="closeSettings()">حفظ وإغلاق</button>
+        <button type="button" id="resetSettingsBtn">↺ استعادة الافتراضي</button>
+        <button type="button" class="btn-primary" id="doneSettingsBtn">تم</button>
       </div>
     </div>
   </div>
 
   <script>
-    let currentUser = null;
-    let localCoverDataUrl = '';
-    let currentTheme = 'dark';
+    (function () {
+      let currentUser = null;
+      let localCoverDataUrl = '';
+      let currentTheme = 'dark';
 
-    // --- التبويبات ---
-    function openTab(id, btn) {
-      document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      if (btn) btn.classList.add('active');
-    }
-
-    function dismissAd(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.add('hidden');
-    }
-
-    // --- الإعدادات والثيمات وخط IBM ---
-    function openSettings() {
-      document.getElementById('settingsModal').classList.add('open');
-    }
-
-    function closeSettings() {
-      document.getElementById('settingsModal').classList.remove('open');
-    }
-
-    function openSettingsTab(paneId, btn) {
-      document.querySelectorAll('.s-section').forEach((s) => s.classList.remove('active'));
-      document.querySelectorAll('.s-nav-btn').forEach((b) => b.classList.remove('active'));
-      document.getElementById(paneId).classList.add('active');
-      if (btn) btn.classList.add('active');
-    }
-
-    function setTheme(name) {
-      currentTheme = name;
-      saveAndApplySettings();
-    }
-
-    function saveAndApplySettings() {
-      const font = document.getElementById('cfgFont').value;
-      const fontSize = Number(document.getElementById('cfgFontSize').value) || 15;
-      const lineHeight = Number(document.getElementById('cfgLineHeight').value) || 1.65;
-      const radius = Number(document.getElementById('cfgRadius').value) || 16;
-      const scale = Number(document.getElementById('cfgScale').value) || 100;
-      const sound = document.getElementById('cfgSound').checked;
-      const ads = document.getElementById('cfgAds').checked;
-
-      document.documentElement.style.setProperty('--font-family', font);
-      document.documentElement.style.setProperty('--font-size', fontSize + 'px');
-      document.documentElement.style.setProperty('--line-height', String(lineHeight));
-      document.documentElement.style.setProperty('--radius', radius + 'px');
-      document.documentElement.style.setProperty('--stage-scale', (scale / 100).toFixed(2));
-
-      document.body.classList.remove('theme-light', 'theme-cyber', 'theme-emerald');
-      if (currentTheme === 'light') document.body.classList.add('theme-light');
-      if (currentTheme === 'cyber') document.body.classList.add('theme-cyber');
-      if (currentTheme === 'emerald') document.body.classList.add('theme-emerald');
-
-      document.getElementById('lblFontSize').textContent = fontSize + 'px';
-      document.getElementById('lblLineHeight').textContent = lineHeight.toFixed(2);
-      document.getElementById('lblRadius').textContent = radius + 'px';
-      document.getElementById('lblStageScale').textContent = scale + '%';
-
-      document.querySelectorAll('.soft-ad').forEach((el) => {
-        el.classList.toggle('hidden', !ads);
-      });
-
-      localStorage.setItem(
-        'sexse_legend_cfg',
-        JSON.stringify({ currentTheme, font, fontSize, lineHeight, radius, scale, sound, ads })
-      );
-    }
-
-    function loadSettings() {
-      try {
-        const s = JSON.parse(localStorage.getItem('sexse_legend_cfg') || '{}');
-        if (s.currentTheme) currentTheme = s.currentTheme;
-        if (s.font) document.getElementById('cfgFont').value = s.font;
-        if (s.fontSize) document.getElementById('cfgFontSize').value = s.fontSize;
-        if (s.lineHeight) document.getElementById('cfgLineHeight').value = s.lineHeight;
-        if (s.radius) document.getElementById('cfgRadius').value = s.radius;
-        if (s.scale) document.getElementById('cfgScale').value = s.scale;
-        if (typeof s.sound === 'boolean') document.getElementById('cfgSound').checked = s.sound;
-        if (typeof s.ads === 'boolean') document.getElementById('cfgAds').checked = s.ads;
-      } catch (_) {}
-      saveAndApplySettings();
-    }
-
-    function resetSettingsToDefault() {
-      localStorage.removeItem('sexse_legend_cfg');
-      currentTheme = 'dark';
-      document.getElementById('cfgFont').value = '"IBM Plex Sans Arabic", "Cairo", sans-serif';
-      document.getElementById('cfgFontSize').value = 15;
-      document.getElementById('cfgLineHeight').value = 1.65;
-      document.getElementById('cfgRadius').value = 16;
-      document.getElementById('cfgScale').value = 100;
-      document.getElementById('cfgSound').checked = true;
-      document.getElementById('cfgAds').checked = true;
-      saveAndApplySettings();
-    }
-
-    function playTone(freq = 560) {
-      if (!document.getElementById('cfgSound').checked) return;
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.frequency.value = freq;
-        gain.gain.value = 0.04;
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        setTimeout(() => {
-          osc.stop();
-          ctx.close();
-        }, 80);
-      } catch (_) {}
-    }
-
-    // --- حساب Google ---
-    async function loadSession() {
-      try {
-        const r = await fetch('/api/me');
-        const d = await r.json();
-        currentUser = d.loggedIn ? d.user : null;
-      } catch (_) {
-        currentUser = null;
-      }
-      updateAuthUI();
-    }
-
-    function updateAuthUI() {
-      const header = document.getElementById('authHeader');
-      const banner = document.getElementById('googleGateBanner');
-      const uTxt = document.getElementById('settingsUserText');
-      const uBtn = document.getElementById('settingsUserBtn');
-
-      if (currentUser) {
-        header.innerHTML = `
-          <div class="user-pill">
-            ${currentUser.avatar ? `<img src="${currentUser.avatar}" alt="avatar" />` : ''}
-            <span>${currentUser.name}</span>
-          </div>
-          <a class="btn" href="/auth/logout">خروج</a>
-          <button onclick="openSettings()"> الإعدادات</button>
-        `;
-        banner.style.display = 'none';
-        uTxt.textContent = `مسجل الدخول: ${currentUser.name} (${currentUser.email || 'Google'})`;
-        uBtn.innerHTML = `<a class="btn" href="/auth/logout">تسجيل الخروج</a>`;
-      } else {
-        header.innerHTML = `
-          <a class="btn btn-google" href="/auth/google">دخول عبر Google</a>
-          <button onclick="openSettings()"> الإعدادات</button>
-        `;
-        banner.style.display = 'flex';
-        uTxt.textContent = 'غير مسجل الدخول حالياً';
-        uBtn.innerHTML = `<a class="btn btn-google" href="/auth/google">دخول بحساب Google</a>`;
-      }
-    }
-
-    // --- رفع صورة من الملفات ---
-    function handleLocalImage(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const cv = document.createElement('canvas');
-          const maxW = 520;
-          const sc = Math.min(1, maxW / img.width);
-          cv.width = Math.max(1, Math.round(img.width * sc));
-          cv.height = Math.max(1, Math.round(img.height * sc));
-          cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-          localCoverDataUrl = cv.toDataURL('image/jpeg', 0.82);
-          document.getElementById('coverPreviewImg').src = localCoverDataUrl;
-          document.getElementById('coverPreviewWrap').style.display = 'block';
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    // --- المتجر ---
-    async function loadStore() {
-      const container = document.getElementById('storeCards');
-      try {
-        const r = await fetch('/api/games');
-        const d = await r.json();
-        const games = d.games || [];
-
-        container.innerHTML = games
-          .map(
-            (g) => `
-          <div class="game-card">
-            <div class="game-thumb">
-              ${
-                g.coverImage
-                  ? `<img src="${g.coverImage}" alt="${g.title}" />`
-                  : `<span>${g.mode === 'html' ? ' HTML' : g.mode === 'snake' ? ' Snake' : ' مكعبات'} • ${g.title}</span>`
-              }
-            </div>
-            <div class="game-body">
-              <div>
-                <strong>${g.title}</strong>
-                <div style="font-size:0.8rem; color:var(--muted); margin-top:3px;">بواسطة ${g.author}</div>
-                <div class="chip-row">
-                  <span class="chip">${g.genre}</span>
-                  <span class="chip">${g.mode === 'html' ? 'HTML' : g.mode === 'snake' ? 'أركيد' : 'مكعبات'}</span>
-                </div>
-              </div>
-              <button class="btn-primary" onclick='playStoreGame(${JSON.stringify(g)})'> العب الآن</button>
-            </div>
-          </div>
-        `
-          )
-          .join('');
-      } catch (_) {
-        container.innerHTML = '<p>تعذر تحميل الألعاب.</p>';
-      }
-    }
-
-    function playStoreGame(g) {
-      if (g.mode === 'snake' || g.id === 'snake-classic') {
-        openTab('viewSnake', document.querySelectorAll('.tab-btn')[1]);
-        startSnakeGame();
-        return;
-      }
-
-      document.getElementById('gTitle').value = g.title;
-      document.getElementById('gGenre').value = g.genre || 'مكعبات';
-      document.getElementById('gMode').value = g.mode === 'html' ? 'html' : 'blocks';
-      localCoverDataUrl = g.coverImage || '';
-      switchBuilderMode();
-
-      if (g.mode === 'html') {
-        document.getElementById('gHtmlCode').value = g.htmlCode || defaultHtmlTemplate;
-      } else {
-        document.getElementById('gSpeed').value = g.moveSpeed || 4.5;
-        document.getElementById('lblSpeed').textContent = String(g.moveSpeed || 4.5);
-        document.getElementById('gJump').value = g.jumpPower || 10.5;
-        document.getElementById('lblJump').textContent = String(g.jumpPower || 10.5);
-        document.getElementById('gPlayerColor').value = g.playerColor || '#38bdf8';
-        document.getElementById('gBgColor').value = g.bgColor || '#090d16';
-        if (Array.isArray(g.grid) && g.grid.length === 10) {
-          levelGrid = g.grid.map((row) => row.slice());
-        }
-      }
-
-      openTab('viewBuilder', document.querySelectorAll('.tab-btn')[2]);
-      runBuilderPreview();
-    }
-
-    // --- صانع الألعاب (مكعبات + HTML) ---
-    const defaultHtmlTemplate = `<!DOCTYPE html>
+      const defaultHtmlTemplate = `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <style>
   body { margin:0; background:#090d16; color:#f8fafc; font-family:sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; gap:12px; }
-  .box { width:70px; height:70px; background:#38bdf8; border-radius:14px; cursor:pointer; transition:0.15s; }
-  .box:hover { transform:scale(1.1); }
+  .box { width:72px; height:72px; background:#38bdf8; border-radius:14px; cursor:pointer; transition:0.15s; }
+  .box:hover { transform:scale(1.08); }
 </style>
 </head>
 <body>
@@ -1113,389 +837,710 @@
 </body>
 </html>`;
 
-    document.getElementById('gHtmlCode').value = defaultHtmlTemplate;
+      document.getElementById('gHtmlCode').value = defaultHtmlTemplate;
 
-    function switchBuilderMode() {
-      const mode = document.getElementById('gMode').value;
-      const isHtml = mode === 'html';
-      document.getElementById('blockOptionsArea').style.display = isHtml ? 'none' : 'block';
-      document.getElementById('htmlOptionsArea').style.display = isHtml ? 'block' : 'none';
-      document.getElementById('blocksStageContainer').style.display = isHtml ? 'none' : 'flex';
-      document.getElementById('htmlStageContainer').style.display = isHtml ? 'block' : 'none';
-      runBuilderPreview();
-    }
-
-    function runBuilderPreview() {
-      const mode = document.getElementById('gMode').value;
-      if (mode === 'html') {
-        const code = document.getElementById('gHtmlCode').value;
-        document.getElementById('htmlFrame').srcdoc = code;
-      } else {
-        resetBlockPlayer();
-      }
-    }
-
-    async function publishToStore() {
-      const fb = document.getElementById('builderFeedback');
-      fb.className = 'status-line';
-
-      if (!currentUser) {
-        fb.className = 'status-line err';
-        fb.textContent = 'سجّل دخولك بحساب Google أولاً لنشر اللعبة.';
-        return;
+      function playTone(freq) {
+        if (!document.getElementById('cfgSound').checked) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.frequency.value = freq || 560;
+          gain.gain.value = 0.04;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          setTimeout(() => {
+            osc.stop();
+            ctx.close();
+          }, 80);
+        } catch (_) {}
       }
 
-      const mode = document.getElementById('gMode').value;
-      const payload = {
-        title: document.getElementById('gTitle').value,
-        genre: document.getElementById('gGenre').value,
-        mode,
-        playerColor: document.getElementById('gPlayerColor').value,
-        bgColor: document.getElementById('gBgColor').value,
-        moveSpeed: Number(document.getElementById('gSpeed').value),
-        jumpPower: Number(document.getElementById('gJump').value),
-        grid: levelGrid,
-        htmlCode: document.getElementById('gHtmlCode').value,
-        coverImage: localCoverDataUrl
-      };
+      // --- التبويبات الرئيسية ---
+      function openTab(id) {
+        document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-tab') === id);
+        });
+        const target = document.getElementById(id);
+        if (target) target.classList.add('active');
+      }
 
-      const r = await fetch('/api/games', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openTab(btn.getAttribute('data-tab')));
       });
-      const d = await r.json();
 
-      if (!r.ok) {
-        fb.className = 'status-line err';
-        fb.textContent = d.error || 'حدث خطأ أثناء حفظ اللعبة.';
-        return;
+      // --- الإعدادات والثيمات وخط IBM ---
+      function saveAndApplySettings() {
+        const font = document.getElementById('cfgFont').value;
+        const fontSize = Number(document.getElementById('cfgFontSize').value) || 15;
+        const lineHeight = Number(document.getElementById('cfgLineHeight').value) || 1.65;
+        const radius = Number(document.getElementById('cfgRadius').value) || 16;
+        const scale = Number(document.getElementById('cfgScale').value) || 100;
+        const sound = document.getElementById('cfgSound').checked;
+        const ads = document.getElementById('cfgAds').checked;
+
+        document.documentElement.style.setProperty('--font-family', font);
+        document.documentElement.style.setProperty('--font-size', fontSize + 'px');
+        document.documentElement.style.setProperty('--line-height', String(lineHeight));
+        document.documentElement.style.setProperty('--radius', radius + 'px');
+        document.documentElement.style.setProperty('--stage-scale', (scale / 100).toFixed(2));
+
+        document.body.classList.remove('theme-light', 'theme-cyber', 'theme-emerald');
+        if (currentTheme === 'light') document.body.classList.add('theme-light');
+        if (currentTheme === 'cyber') document.body.classList.add('theme-cyber');
+        if (currentTheme === 'emerald') document.body.classList.add('theme-emerald');
+
+        document.getElementById('lblFontSize').textContent = fontSize + 'px';
+        document.getElementById('lblLineHeight').textContent = lineHeight.toFixed(2);
+        document.getElementById('lblRadius').textContent = radius + 'px';
+        document.getElementById('lblStageScale').textContent = scale + '%';
+
+        document.querySelectorAll('.adsense-slot').forEach((el) => {
+          el.classList.toggle('hidden', !ads);
+        });
+
+        try {
+          localStorage.setItem(
+            'sexse_v5_cfg',
+            JSON.stringify({ currentTheme, font, fontSize, lineHeight, radius, scale, sound, ads })
+          );
+        } catch (_) {}
       }
 
-      fb.textContent = `تم نشر "${d.game.title}" في المتجر بنجاح!`;
-      loadStore();
-    }
+      function loadSettings() {
+        try {
+          const s = JSON.parse(localStorage.getItem('sexse_v5_cfg') || '{}');
+          if (s.currentTheme) currentTheme = s.currentTheme;
+          if (s.font) document.getElementById('cfgFont').value = s.font;
+          if (s.fontSize) document.getElementById('cfgFontSize').value = s.fontSize;
+          if (s.lineHeight) document.getElementById('cfgLineHeight').value = s.lineHeight;
+          if (s.radius) document.getElementById('cfgRadius').value = s.radius;
+          if (s.scale) document.getElementById('cfgScale').value = s.scale;
+          if (typeof s.sound === 'boolean') document.getElementById('cfgSound').checked = s.sound;
+          if (typeof s.ads === 'boolean') document.getElementById('cfgAds').checked = s.ads;
+        } catch (_) {}
+        saveAndApplySettings();
+      }
 
-    // --- محرك عالم المكعبات ---
-    const bCanvas = document.getElementById('blocksCanvas');
-    const bCtx = bCanvas.getContext('2d');
-    const TILE = 32;
-    const ROWS = 10;
-    const COLS = 14;
-    let selectedTile = 1;
-    let isDrawing = false;
+      function initAdSense() {
+        try {
+          const slots = document.querySelectorAll('ins.adsbygoogle');
+          slots.forEach(() => {
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+          });
+        } catch (_) {}
+      }
 
-    const initialMap = [
-      [0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-      [0,0,0,0,0,0,0,0,0,0,0,0,4,0],
-      [0,0,0,0,0,0,0,0,0,3,1,1,1,0],
-      [0,0,0,0,0,0,3,0,0,0,0,0,0,0],
-      [0,0,0,0,0,1,1,1,0,0,0,0,0,0],
-      [0,0,3,0,0,0,0,0,0,0,3,0,0,0],
-      [0,1,1,1,0,0,0,0,0,1,1,1,0,0],
-      [0,0,0,0,0,0,2,0,0,0,0,0,0,0],
-      [5,0,0,0,0,1,1,1,0,0,0,2,0,0],
-      [1,1,1,1,1,1,1,1,1,1,1,1,1,1]
-    ];
+      document.getElementById('openSettingsBtn').addEventListener('click', () => {
+        document.getElementById('settingsModal').classList.add('open');
+      });
+      document.getElementById('closeSettingsBtn').addEventListener('click', () => {
+        document.getElementById('settingsModal').classList.remove('open');
+      });
+      document.getElementById('doneSettingsBtn').addEventListener('click', () => {
+        document.getElementById('settingsModal').classList.remove('open');
+      });
 
-    let levelGrid = initialMap.map((r) => r.slice());
-    let runtimeGrid = levelGrid.map((r) => r.slice());
-    let player = { x: 8, y: 240, w: 22, h: 22, vx: 0, vy: 0, onGround: false, stars: 0 };
-    const keysState = { left: false, right: false };
+      document.querySelectorAll('.s-nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pane = btn.getAttribute('data-spane');
+          document.querySelectorAll('.s-section').forEach((s) => s.classList.remove('active'));
+          document.querySelectorAll('.s-nav-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(pane).classList.add('active');
+        });
+      });
 
-    function selectTile(t, btn) {
-      selectedTile = t;
-      document.querySelectorAll('.tool-btn').forEach((b) => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-    }
+      document.querySelectorAll('[data-theme]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentTheme = btn.getAttribute('data-theme');
+          saveAndApplySettings();
+        });
+      });
 
-    function resetDefaultGrid() {
-      levelGrid = initialMap.map((r) => r.slice());
-      resetBlockPlayer();
-    }
+      ['cfgFont', 'cfgFontSize', 'cfgLineHeight', 'cfgRadius', 'cfgScale', 'cfgSound', 'cfgAds'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', saveAndApplySettings);
+        document.getElementById(id).addEventListener('change', saveAndApplySettings);
+      });
 
-    function clearGrid() {
-      levelGrid = Array.from({ length: ROWS }, (_, r) =>
-        Array.from({ length: COLS }, (__, c) => (r === ROWS - 1 ? 1 : r === ROWS - 2 && c === 0 ? 5 : 0))
-      );
-      resetBlockPlayer();
-    }
+      document.getElementById('resetSettingsBtn').addEventListener('click', () => {
+        try {
+          localStorage.removeItem('sexse_v5_cfg');
+        } catch (_) {}
+        currentTheme = 'dark';
+        document.getElementById('cfgFont').value = '"IBM Plex Sans Arabic", "Cairo", sans-serif';
+        document.getElementById('cfgFontSize').value = 15;
+        document.getElementById('cfgLineHeight').value = 1.65;
+        document.getElementById('cfgRadius').value = 16;
+        document.getElementById('cfgScale').value = 100;
+        document.getElementById('cfgSound').checked = true;
+        document.getElementById('cfgAds').checked = true;
+        saveAndApplySettings();
+      });
 
-    function paintAtEvent(e) {
-      const rect = bCanvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      const scaleX = bCanvas.width / rect.width;
-      const scaleY = bCanvas.height / rect.height;
-      const col = Math.floor(((clientX - rect.left) * scaleX) / TILE);
-      const row = Math.floor(((clientY - rect.top) * scaleY) / TILE);
+      // --- حساب Google ---
+      function updateAuthUI() {
+        const header = document.getElementById('authHeader');
+        const banner = document.getElementById('googleGateBanner');
+        const uTxt = document.getElementById('settingsUserText');
+        const uBtn = document.getElementById('settingsUserBtn');
 
-      if (row < 0 || row >= ROWS || col < 0 || col >= COLS) return;
+        if (currentUser) {
+          header.innerHTML = `
+            <div class="user-pill">
+              ${currentUser.avatar ? `<img src="${currentUser.avatar}" alt="avatar" />` : ''}
+              <span>${currentUser.name}</span>
+            </div>
+            <a class="btn" href="/auth/logout">خروج</a>
+            <button type="button" id="openSettingsBtnDynamic"> الإعدادات</button>
+          `;
+          document.getElementById('openSettingsBtnDynamic').addEventListener('click', () => {
+            document.getElementById('settingsModal').classList.add('open');
+          });
+          banner.style.display = 'none';
+          uTxt.textContent = `مسجل الدخول: ${currentUser.name} (${currentUser.email || 'Google'})`;
+          uBtn.innerHTML = `<a class="btn" href="/auth/logout">تسجيل الخروج</a>`;
+        } else {
+          banner.style.display = 'flex';
+          uTxt.textContent = 'غير مسجل الدخول حالياً';
+          uBtn.innerHTML = `<a class="btn btn-google" href="/auth/google">دخول بحساب Google</a>`;
+        }
+      }
 
-      if (selectedTile === 5) {
+      async function loadSession() {
+        try {
+          const r = await fetch('/api/me');
+          const d = await r.json();
+          currentUser = d.loggedIn ? d.user : null;
+        } catch (_) {
+          currentUser = null;
+        }
+        updateAuthUI();
+      }
+
+      // --- رفع صورة من الملفات ---
+      document.getElementById('gCoverFile').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const cv = document.createElement('canvas');
+            const maxW = 520;
+            const sc = Math.min(1, maxW / img.width);
+            cv.width = Math.max(1, Math.round(img.width * sc));
+            cv.height = Math.max(1, Math.round(img.height * sc));
+            cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+            localCoverDataUrl = cv.toDataURL('image/jpeg', 0.82);
+            document.getElementById('coverPreviewImg').src = localCoverDataUrl;
+            document.getElementById('coverPreviewWrap').style.display = 'block';
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // --- محرك المكعبات ---
+      const bCanvas = document.getElementById('blocksCanvas');
+      const bCtx = bCanvas.getContext('2d');
+      const TILE = 32;
+      const ROWS = 10;
+      const COLS = 14;
+      let selectedTile = 1;
+      let isDrawing = false;
+
+      const initialMap = [
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,4,0],
+        [0,0,0,0,0,0,0,0,0,3,1,1,1,0],
+        [0,0,0,0,0,0,3,0,0,0,0,0,0,0],
+        [0,0,0,0,0,1,1,1,0,0,0,0,0,0],
+        [0,0,3,0,0,0,0,0,0,0,3,0,0,0],
+        [0,1,1,1,0,0,0,0,0,1,1,1,0,0],
+        [0,0,0,0,0,0,2,0,0,0,0,0,0,0],
+        [5,0,0,0,0,1,1,1,0,0,0,2,0,0],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+      ];
+
+      let levelGrid = initialMap.map((r) => r.slice());
+      let runtimeGrid = levelGrid.map((r) => r.slice());
+      let player = { x: 8, y: 240, w: 22, h: 22, vx: 0, vy: 0, onGround: false, stars: 0 };
+      const keysState = { left: false, right: false };
+
+      function resetBlockPlayer() {
+        runtimeGrid = levelGrid.map((r) => r.slice());
+        let sx = 10;
+        let sy = 240;
         for (let r = 0; r < ROWS; r++) {
           for (let c = 0; c < COLS; c++) {
-            if (levelGrid[r][c] === 5) levelGrid[r][c] = 0;
+            if (runtimeGrid[r][c] === 5) {
+              sx = c * TILE + 5;
+              sy = r * TILE + 5;
+            }
           }
         }
+        player = { x: sx, y: sy, w: 22, h: 22, vx: 0, vy: 0, onGround: false, stars: 0 };
+        document.getElementById('blkStars').textContent = '0';
+        document.getElementById('blkState').textContent = 'جاري اللعب';
       }
-      levelGrid[row][col] = selectedTile;
-      resetBlockPlayer();
-    }
 
-    bCanvas.addEventListener('mousedown', (e) => {
-      isDrawing = true;
-      paintAtEvent(e);
-    });
-    bCanvas.addEventListener('mousemove', (e) => {
-      if (isDrawing) paintAtEvent(e);
-    });
-    window.addEventListener('mouseup', () => {
-      isDrawing = false;
-    });
-
-    function resetBlockPlayer() {
-      runtimeGrid = levelGrid.map((r) => r.slice());
-      let sx = 10;
-      let sy = 240;
-      for (let r = 0; r < ROWS; r++) {
-        for (let c = 0; c < COLS; c++) {
-          if (runtimeGrid[r][c] === 5) {
-            sx = c * TILE + 5;
-            sy = r * TILE + 5;
-          }
+      function jumpBlockPlayer() {
+        if (player.onGround) {
+          player.vy = -(Number(document.getElementById('gJump').value) || 10.5);
+          player.onGround = false;
+          playTone(620);
         }
       }
-      player = { x: sx, y: sy, w: 22, h: 22, vx: 0, vy: 0, onGround: false, stars: 0 };
-      document.getElementById('blkStars').textContent = '0';
-      document.getElementById('blkState').textContent = 'جاري اللعب';
-    }
 
-    function jumpBlockPlayer() {
-      if (player.onGround) {
-        player.vy = -(Number(document.getElementById('gJump').value) || 10.5);
+      function isSolid(px, py) {
+        const col = Math.floor(px / TILE);
+        const row = Math.floor(py / TILE);
+        if (col < 0 || col >= COLS || row < 0 || row >= ROWS) return true;
+        return runtimeGrid[row][col] === 1;
+      }
+
+      function drawBlocksScene() {
+        bCtx.fillStyle = document.getElementById('gBgColor').value || '#090d16';
+        bCtx.fillRect(0, 0, bCanvas.width, bCanvas.height);
+
+        bCtx.strokeStyle = 'rgba(255,255,255,0.05)';
+        for (let r = 0; r <= ROWS; r++) {
+          bCtx.beginPath();
+          bCtx.moveTo(0, r * TILE);
+          bCtx.lineTo(bCanvas.width, r * TILE);
+          bCtx.stroke();
+        }
+        for (let c = 0; c <= COLS; c++) {
+          bCtx.beginPath();
+          bCtx.moveTo(c * TILE, 0);
+          bCtx.lineTo(c * TILE, bCanvas.height);
+          bCtx.stroke();
+        }
+
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            const v = runtimeGrid[r][c];
+            const x = c * TILE;
+            const y = r * TILE;
+
+            if (v === 1) {
+              bCtx.fillStyle = '#475569';
+              bCtx.fillRect(x + 1, y + 1, TILE - 2, TILE - 2);
+              bCtx.fillStyle = '#64748b';
+              bCtx.fillRect(x + 1, y + 1, TILE - 2, 6);
+            } else if (v === 2) {
+              bCtx.fillStyle = '#ef4444';
+              bCtx.beginPath();
+              bCtx.moveTo(x + TILE / 2, y + 4);
+              bCtx.lineTo(x + TILE - 4, y + TILE - 3);
+              bCtx.lineTo(x + 4, y + TILE - 3);
+              bCtx.closePath();
+              bCtx.fill();
+            } else if (v === 3) {
+              bCtx.fillStyle = '#facc15';
+              bCtx.beginPath();
+              bCtx.arc(x + TILE / 2, y + TILE / 2, 8, 0, Math.PI * 2);
+              bCtx.fill();
+            } else if (v === 4) {
+              bCtx.fillStyle = '#22c55e';
+              bCtx.fillRect(x + 6, y + 3, TILE - 12, TILE - 3);
+            } else if (v === 5) {
+              bCtx.strokeStyle = '#38bdf8';
+              bCtx.strokeRect(x + 4, y + 4, TILE - 8, TILE - 8);
+            }
+          }
+        }
+
+        bCtx.fillStyle = document.getElementById('gPlayerColor').value || '#38bdf8';
+        bCtx.fillRect(player.x, player.y, player.w, player.h);
+      }
+
+      function updateBlocksLoop() {
+        const speed = Number(document.getElementById('gSpeed').value) || 4.5;
+        player.vx = 0;
+        if (keysState.left) player.vx = -speed;
+        if (keysState.right) player.vx = speed;
+
+        player.x += player.vx;
+        if (
+          isSolid(player.x, player.y + 2) ||
+          isSolid(player.x + player.w, player.y + 2) ||
+          isSolid(player.x, player.y + player.h - 2) ||
+          isSolid(player.x + player.w, player.y + player.h - 2)
+        ) {
+          player.x -= player.vx;
+        }
+
+        player.vy = Math.min(12, player.vy + 0.55);
+        player.y += player.vy;
         player.onGround = false;
-        playTone(620);
-      }
-    }
-
-    function isSolid(px, py) {
-      const col = Math.floor(px / TILE);
-      const row = Math.floor(py / TILE);
-      if (col < 0 || col >= COLS || row < 0 || row >= ROWS) return true;
-      return runtimeGrid[row][col] === 1;
-    }
-
-    function updateBlocksLoop() {
-      const speed = Number(document.getElementById('gSpeed').value) || 4.5;
-      player.vx = 0;
-      if (keysState.left) player.vx = -speed;
-      if (keysState.right) player.vx = speed;
-
-      // حركة أفقية
-      player.x += player.vx;
-      if (
-        isSolid(player.x, player.y + 2) ||
-        isSolid(player.x + player.w, player.y + 2) ||
-        isSolid(player.x, player.y + player.h - 2) ||
-        isSolid(player.x + player.w, player.y + player.h - 2)
-      ) {
-        player.x -= player.vx;
-      }
-
-      // الجاذبية والحركة العمودية
-      player.vy = Math.min(12, player.vy + 0.55);
-      player.y += player.vy;
-      player.onGround = false;
-
-      if (
-        isSolid(player.x + 2, player.y + player.h) ||
-        isSolid(player.x + player.w - 2, player.y + player.h)
-      ) {
-        player.y = Math.floor((player.y + player.h) / TILE) * TILE - player.h;
-        player.vy = 0;
-        player.onGround = true;
-      } else if (
-        isSolid(player.x + 2, player.y) ||
-        isSolid(player.x + player.w - 2, player.y)
-      ) {
-        player.y = (Math.floor(player.y / TILE) + 1) * TILE;
-        player.vy = 0;
-      }
-
-      // فحص التفاعل مع الفخاخ والنجوم وبوابة الفوز
-      const cx = Math.floor((player.x + player.w / 2) / TILE);
-      const cy = Math.floor((player.y + player.h / 2) / TILE);
-      if (cy >= 0 && cy < ROWS && cx >= 0 && cx < COLS) {
-        const cellVal = runtimeGrid[cy][cx];
-        if (cellVal === 2) {
-          playTone(210);
-          document.getElementById('blkState').textContent = 'لمست فخاً!';
-          resetBlockPlayer();
-        } else if (cellVal === 3) {
-          runtimeGrid[cy][cx] = 0;
-          player.stars += 1;
-          document.getElementById('blkStars').textContent = String(player.stars);
-          playTone(780);
-        } else if (cellVal === 4) {
-          playTone(920);
-          document.getElementById('blkState').textContent = ' وصلت لبوابة الفوز!';
-          resetBlockPlayer();
-        }
-      }
-
-      drawBlocksScene();
-      requestAnimationFrame(updateBlocksLoop);
-    }
-
-    function drawBlocksScene() {
-      bCtx.fillStyle = document.getElementById('gBgColor').value || '#090d16';
-      bCtx.fillRect(0, 0, bCanvas.width, bCanvas.height);
-
-      // شبكة خفيفة للرسم
-      bCtx.strokeStyle = 'rgba(255,255,255,0.05)';
-      for (let r = 0; r <= ROWS; r++) {
-        bCtx.beginPath();
-        bCtx.moveTo(0, r * TILE);
-        bCtx.lineTo(bCanvas.width, r * TILE);
-        bCtx.stroke();
-      }
-      for (let c = 0; c <= COLS; c++) {
-        bCtx.beginPath();
-        bCtx.moveTo(c * TILE, 0);
-        bCtx.lineTo(c * TILE, bCanvas.height);
-        bCtx.stroke();
-      }
-
-      for (let r = 0; r < ROWS; r++) {
-        for (let c = 0; c < COLS; c++) {
-          const v = runtimeGrid[r][c];
-          const x = c * TILE;
-          const y = r * TILE;
-
-          if (v === 1) {
-            bCtx.fillStyle = '#475569';
-            bCtx.fillRect(x + 1, y + 1, TILE - 2, TILE - 2);
-            bCtx.fillStyle = '#64748b';
-            bCtx.fillRect(x + 1, y + 1, TILE - 2, 6);
-          } else if (v === 2) {
-            bCtx.fillStyle = '#ef4444';
-            bCtx.beginPath();
-            bCtx.moveTo(x + TILE / 2, y + 4);
-            bCtx.lineTo(x + TILE - 4, y + TILE - 3);
-            bCtx.lineTo(x + 4, y + TILE - 3);
-            bCtx.closePath();
-            bCtx.fill();
-          } else if (v === 3) {
-            bCtx.fillStyle = '#facc15';
-            bCtx.beginPath();
-            bCtx.arc(x + TILE / 2, y + TILE / 2, 8, 0, Math.PI * 2);
-            bCtx.fill();
-          } else if (v === 4) {
-            bCtx.fillStyle = '#22c55e';
-            bCtx.fillRect(x + 6, y + 3, TILE - 12, TILE - 3);
-          } else if (v === 5) {
-            bCtx.strokeStyle = '#38bdf8';
-            bCtx.strokeRect(x + 4, y + 4, TILE - 8, TILE - 8);
-          }
-        }
-      }
-
-      // مكعب اللاعب
-      bCtx.fillStyle = document.getElementById('gPlayerColor').value || '#38bdf8';
-      bCtx.fillRect(player.x, player.y, player.w, player.h);
-    }
-
-    // --- لعبة الثعبان ---
-    const snCanvas = document.getElementById('snCanvas');
-    const snCtx = snCanvas.getContext('2d');
-    const sCell = 20;
-    let snArr = [];
-    let snVel = { x: 1, y: 0 };
-    let snApple = { x: 10, y: 8 };
-    let snPoints = 0;
-    let snInterval = null;
-
-    function setSnDir(x, y) {
-      if (snVel.x === -x && snVel.y === -y) return;
-      snVel = { x, y };
-    }
-
-    function startSnakeGame() {
-      clearInterval(snInterval);
-      snArr = [{ x: 7, y: 9 }, { x: 6, y: 9 }];
-      snVel = { x: 1, y: 0 };
-      snPoints = 0;
-      document.getElementById('snScore').textContent = '0';
-
-      snInterval = setInterval(() => {
-        const head = { x: snArr[0].x + snVel.x, y: snArr[0].y + snVel.y };
-        const maxC = snCanvas.width / sCell;
-        const maxR = snCanvas.height / sCell;
 
         if (
-          head.x < 0 ||
-          head.y < 0 ||
-          head.x >= maxC ||
-          head.y >= maxR ||
-          snArr.some((s) => s.x === head.x && s.y === head.y)
+          isSolid(player.x + 2, player.y + player.h) ||
+          isSolid(player.x + player.w - 2, player.y + player.h)
         ) {
-          startSnakeGame();
+          player.y = Math.floor((player.y + player.h) / TILE) * TILE - player.h;
+          player.vy = 0;
+          player.onGround = true;
+        } else if (
+          isSolid(player.x + 2, player.y) ||
+          isSolid(player.x + player.w - 2, player.y)
+        ) {
+          player.y = (Math.floor(player.y / TILE) + 1) * TILE;
+          player.vy = 0;
+        }
+
+        const cx = Math.floor((player.x + player.w / 2) / TILE);
+        const cy = Math.floor((player.y + player.h / 2) / TILE);
+        if (cy >= 0 && cy < ROWS && cx >= 0 && cx < COLS) {
+          const cellVal = runtimeGrid[cy][cx];
+          if (cellVal === 2) {
+            playTone(210);
+            document.getElementById('blkState').textContent = 'لمست فخاً!';
+            resetBlockPlayer();
+          } else if (cellVal === 3) {
+            runtimeGrid[cy][cx] = 0;
+            player.stars += 1;
+            document.getElementById('blkStars').textContent = String(player.stars);
+            playTone(780);
+          } else if (cellVal === 4) {
+            playTone(920);
+            document.getElementById('blkState').textContent = ' فزت!';
+            resetBlockPlayer();
+          }
+        }
+
+        drawBlocksScene();
+        requestAnimationFrame(updateBlocksLoop);
+      }
+
+      function paintAtEvent(e) {
+        const rect = bCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const scaleX = bCanvas.width / rect.width;
+        const scaleY = bCanvas.height / rect.height;
+        const col = Math.floor(((clientX - rect.left) * scaleX) / TILE);
+        const row = Math.floor(((clientY - rect.top) * scaleY) / TILE);
+        if (row < 0 || row >= ROWS || col < 0 || col >= COLS) return;
+
+        if (selectedTile === 5) {
+          for (let r = 0; r < ROWS; r++) {
+            for (let c = 0; c < COLS; c++) {
+              if (levelGrid[r][c] === 5) levelGrid[r][c] = 0;
+            }
+          }
+        }
+        levelGrid[row][col] = selectedTile;
+        resetBlockPlayer();
+      }
+
+      bCanvas.addEventListener('mousedown', (e) => {
+        isDrawing = true;
+        paintAtEvent(e);
+      });
+      bCanvas.addEventListener('mousemove', (e) => {
+        if (isDrawing) paintAtEvent(e);
+      });
+      window.addEventListener('mouseup', () => {
+        isDrawing = false;
+      });
+
+      document.querySelectorAll('.tool-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedTile = Number(btn.getAttribute('data-tile'));
+          document.querySelectorAll('.tool-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+
+      document.getElementById('resetGridBtn').addEventListener('click', () => {
+        levelGrid = initialMap.map((r) => r.slice());
+        resetBlockPlayer();
+      });
+
+      document.getElementById('clearGridBtn').addEventListener('click', () => {
+        levelGrid = Array.from({ length: ROWS }, (_, r) =>
+          Array.from({ length: COLS }, (__, c) => (r === ROWS - 1 ? 1 : r === ROWS - 2 && c === 0 ? 5 : 0))
+        );
+        resetBlockPlayer();
+      });
+
+      document.getElementById('gSpeed').addEventListener('input', (e) => {
+        document.getElementById('lblSpeed').textContent = e.target.value;
+      });
+      document.getElementById('gJump').addEventListener('input', (e) => {
+        document.getElementById('lblJump').textContent = e.target.value;
+      });
+
+      const leftBtn = document.getElementById('btnMoveLeft');
+      const rightBtn = document.getElementById('btnMoveRight');
+      leftBtn.addEventListener('mousedown', () => (keysState.left = true));
+      leftBtn.addEventListener('mouseup', () => (keysState.left = false));
+      leftBtn.addEventListener('mouseleave', () => (keysState.left = false));
+      leftBtn.addEventListener('touchstart', (e) => { e.preventDefault(); keysState.left = true; });
+      leftBtn.addEventListener('touchend', () => (keysState.left = false));
+
+      rightBtn.addEventListener('mousedown', () => (keysState.right = true));
+      rightBtn.addEventListener('mouseup', () => (keysState.right = false));
+      rightBtn.addEventListener('mouseleave', () => (keysState.right = false));
+      rightBtn.addEventListener('touchstart', (e) => { e.preventDefault(); keysState.right = true; });
+      rightBtn.addEventListener('touchend', () => (keysState.right = false));
+
+      document.getElementById('btnJump').addEventListener('click', jumpBlockPlayer);
+      document.getElementById('btnResetPlayer').addEventListener('click', resetBlockPlayer);
+
+      function switchBuilderMode() {
+        const mode = document.getElementById('gMode').value;
+        const isHtml = mode === 'html';
+        document.getElementById('blockOptionsArea').style.display = isHtml ? 'none' : 'block';
+        document.getElementById('htmlOptionsArea').style.display = isHtml ? 'block' : 'none';
+        document.getElementById('blocksStageContainer').style.display = isHtml ? 'none' : 'flex';
+        document.getElementById('htmlStageContainer').style.display = isHtml ? 'block' : 'none';
+        if (isHtml) {
+          document.getElementById('htmlFrame').srcdoc = document.getElementById('gHtmlCode').value;
+        } else {
+          resetBlockPlayer();
+        }
+      }
+
+      document.getElementById('gMode').addEventListener('change', switchBuilderMode);
+
+      document.getElementById('runPreviewBtn').addEventListener('click', () => {
+        if (document.getElementById('gMode').value === 'html') {
+          document.getElementById('htmlFrame').srcdoc = document.getElementById('gHtmlCode').value;
+        } else {
+          resetBlockPlayer();
+        }
+      });
+
+      // --- المتجر والنشر ---
+      let cachedGames = [];
+
+      function renderStoreCards(games) {
+        cachedGames = games;
+        const container = document.getElementById('storeCards');
+        if (!games.length) {
+          container.innerHTML = '<p>لا توجد ألعاب حالياً.</p>';
           return;
         }
 
-        snArr.unshift(head);
-        if (head.x === snApple.x && head.y === snApple.y) {
-          snPoints++;
-          document.getElementById('snScore').textContent = String(snPoints);
-          playTone(680);
-          snApple = {
-            x: Math.floor(Math.random() * maxC),
-            y: Math.floor(Math.random() * maxR)
-          };
-        } else {
-          snArr.pop();
+        container.innerHTML = games
+          .map(
+            (g, idx) => `
+          <div class="game-card">
+            <div class="game-thumb">
+              ${
+                g.coverImage
+                  ? `<img src="${g.coverImage}" alt="${g.title}" />`
+                  : `<span>${g.mode === 'html' ? ' HTML' : g.mode === 'snake' ? ' Snake' : ' مكعبات'}</span>`
+              }
+            </div>
+            <div class="game-body">
+              <div>
+                <strong>${g.title}</strong>
+                <div style="font-size:0.8rem; color:var(--muted); margin-top:3px;">بواسطة ${g.author}</div>
+                <div class="chip-row">
+                  <span class="chip">${g.genre}</span>
+                  <span class="chip">${g.mode === 'html' ? 'HTML' : g.mode === 'snake' ? 'أركيد' : 'مكعبات'}</span>
+                </div>
+              </div>
+              <button type="button" class="btn-primary" data-play-idx="${idx}"> العب الآن</button>
+            </div>
+          </div>
+        `
+          )
+          .join('');
+
+        container.querySelectorAll('[data-play-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const g = cachedGames[Number(btn.getAttribute('data-play-idx'))];
+            if (!g) return;
+            if (g.mode === 'snake' || g.id === 'snake-classic') {
+              openTab('viewSnake');
+              startSnakeGame();
+              return;
+            }
+            document.getElementById('gTitle').value = g.title;
+            document.getElementById('gGenre').value = g.genre || 'مكعبات';
+            document.getElementById('gMode').value = g.mode === 'html' ? 'html' : 'blocks';
+            localCoverDataUrl = g.coverImage || '';
+            if (g.mode === 'html') {
+              document.getElementById('gHtmlCode').value = g.htmlCode || defaultHtmlTemplate;
+            } else {
+              document.getElementById('gSpeed').value = g.moveSpeed || 4.5;
+              document.getElementById('lblSpeed').textContent = String(g.moveSpeed || 4.5);
+              document.getElementById('gJump').value = g.jumpPower || 10.5;
+              document.getElementById('lblJump').textContent = String(g.jumpPower || 10.5);
+              document.getElementById('gPlayerColor').value = g.playerColor || '#38bdf8';
+              document.getElementById('gBgColor').value = g.bgColor || '#090d16';
+              if (Array.isArray(g.grid) && g.grid.length === 10) {
+                levelGrid = g.grid.map((r) => r.slice());
+              }
+            }
+            switchBuilderMode();
+            openTab('viewBuilder');
+          });
+        });
+      }
+
+      async function loadStore() {
+        try {
+          const r = await fetch('/api/games');
+          const d = await r.json();
+          renderStoreCards(d.games || []);
+        } catch (_) {
+          document.getElementById('storeCards').innerHTML = '<p>تعذر تحميل الألعاب.</p>';
+        }
+      }
+
+      document.getElementById('publishGameBtn').addEventListener('click', async () => {
+        const fb = document.getElementById('builderFeedback');
+        fb.className = 'status-line';
+
+        if (!currentUser) {
+          fb.className = 'status-line err';
+          fb.textContent = 'سجّل دخولك بحساب Google أولاً لنشر اللعبة.';
+          return;
         }
 
-        snCtx.fillStyle = '#090d16';
-        snCtx.fillRect(0, 0, snCanvas.width, snCanvas.height);
+        const mode = document.getElementById('gMode').value;
+        const payload = {
+          title: document.getElementById('gTitle').value,
+          genre: document.getElementById('gGenre').value,
+          mode,
+          playerColor: document.getElementById('gPlayerColor').value,
+          bgColor: document.getElementById('gBgColor').value,
+          moveSpeed: Number(document.getElementById('gSpeed').value),
+          jumpPower: Number(document.getElementById('gJump').value),
+          grid: levelGrid,
+          htmlCode: document.getElementById('gHtmlCode').value,
+          coverImage: localCoverDataUrl
+        };
 
-        snCtx.fillStyle = '#ef4444';
-        snCtx.fillRect(snApple.x * sCell + 2, snApple.y * sCell + 2, sCell - 4, sCell - 4);
+        try {
+          const r = await fetch('/api/games', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const d = await r.json();
+          if (!r.ok) {
+            fb.className = 'status-line err';
+            fb.textContent = d.error || 'حدث خطأ أثناء حفظ اللعبة.';
+            return;
+          }
+          fb.textContent = `تم نشر "${d.game.title}" في المتجر بنجاح!`;
+          loadStore();
+        } catch (_) {
+          fb.className = 'status-line err';
+          fb.textContent = 'تعذر الاتصال بالسيرفر.';
+        }
+      });
 
-        snArr.forEach((p, idx) => {
-          snCtx.fillStyle = idx === 0 ? '#4ade80' : '#22c55e';
-          snCtx.fillRect(p.x * sCell + 1, p.y * sCell + 1, sCell - 2, sCell - 2);
-        });
-      }, 125);
-    }
+      // --- لعبة الثعبان ---
+      const snCanvas = document.getElementById('snCanvas');
+      const snCtx = snCanvas.getContext('2d');
+      const sCell = 20;
+      let snArr = [];
+      let snVel = { x: 1, y: 0 };
+      let snApple = { x: 10, y: 8 };
+      let snPoints = 0;
+      let snInterval = null;
 
-    // تحكم لوحة المفاتيح
-    window.addEventListener('keydown', (e) => {
-      if (document.getElementById('viewSnake').classList.contains('active')) {
-        if (e.key === 'ArrowUp' || e.key === 'w') setSnDir(0, -1);
-        if (e.key === 'ArrowDown' || e.key === 's') setSnDir(0, 1);
-        if (e.key === 'ArrowLeft' || e.key === 'a') setSnDir(-1, 0);
-        if (e.key === 'ArrowRight' || e.key === 'd') setSnDir(1, 0);
-      } else if (document.getElementById('viewBuilder').classList.contains('active')) {
-        if (document.activeElement && document.activeElement.tagName === 'TEXTAREA') return;
-        if (e.key === 'ArrowLeft' || e.key === 'a') keysState.left = true;
-        if (e.key === 'ArrowRight' || e.key === 'd') keysState.right = true;
-        if (e.key === 'ArrowUp' || e.key === 'w' || e.code === 'Space') jumpBlockPlayer();
+      function setSnDir(x, y) {
+        if (snVel.x === -x && snVel.y === -y) return;
+        snVel = { x, y };
       }
-    });
 
-    window.addEventListener('keyup', (e) => {
-      if (e.key === 'ArrowLeft' || e.key === 'a') keysState.left = false;
-      if (e.key === 'ArrowRight' || e.key === 'd') keysState.right = false;
-    });
+      function startSnakeGame() {
+        clearInterval(snInterval);
+        snArr = [{ x: 7, y: 9 }, { x: 6, y: 9 }];
+        snVel = { x: 1, y: 0 };
+        snPoints = 0;
+        document.getElementById('snScore').textContent = '0';
 
-    loadSettings();
-    loadSession();
-    loadStore();
-    startSnakeGame();
-    resetBlockPlayer();
-    updateBlocksLoop();
+        snInterval = setInterval(() => {
+          const head = { x: snArr[0].x + snVel.x, y: snArr[0].y + snVel.y };
+          const maxC = snCanvas.width / sCell;
+          const maxR = snCanvas.height / sCell;
+
+          if (
+            head.x < 0 ||
+            head.y < 0 ||
+            head.x >= maxC ||
+            head.y >= maxR ||
+            snArr.some((s) => s.x === head.x && s.y === head.y)
+          ) {
+            startSnakeGame();
+            return;
+          }
+
+          snArr.unshift(head);
+          if (head.x === snApple.x && head.y === snApple.y) {
+            snPoints++;
+            document.getElementById('snScore').textContent = String(snPoints);
+            playTone(680);
+            snApple = {
+              x: Math.floor(Math.random() * maxC),
+              y: Math.floor(Math.random() * maxR)
+            };
+          } else {
+            snArr.pop();
+          }
+
+          snCtx.fillStyle = '#090d16';
+          snCtx.fillRect(0, 0, snCanvas.width, snCanvas.height);
+
+          snCtx.fillStyle = '#ef4444';
+          snCtx.fillRect(snApple.x * sCell + 2, snApple.y * sCell + 2, sCell - 4, sCell - 4);
+
+          snArr.forEach((p, idx) => {
+            snCtx.fillStyle = idx === 0 ? '#4ade80' : '#22c55e';
+            snCtx.fillRect(p.x * sCell + 1, p.y * sCell + 1, sCell - 2, sCell - 2);
+          });
+        }, 125);
+      }
+
+      document.getElementById('snakeRestartBtn').addEventListener('click', startSnakeGame);
+      document.querySelectorAll('[data-sdir]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [x, y] = btn.getAttribute('data-sdir').split(',').map(Number);
+          setSnDir(x, y);
+        });
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (document.getElementById('viewSnake').classList.contains('active')) {
+          if (e.key === 'ArrowUp' || e.key === 'w') setSnDir(0, -1);
+          if (e.key === 'ArrowDown' || e.key === 's') setSnDir(0, 1);
+          if (e.key === 'ArrowLeft' || e.key === 'a') setSnDir(-1, 0);
+          if (e.key === 'ArrowRight' || e.key === 'd') setSnDir(1, 0);
+        } else if (document.getElementById('viewBuilder').classList.contains('active')) {
+          if (document.activeElement && document.activeElement.tagName === 'TEXTAREA') return;
+          if (e.key === 'ArrowLeft' || e.key === 'a') keysState.left = true;
+          if (e.key === 'ArrowRight' || e.key === 'd') keysState.right = true;
+          if (e.key === 'ArrowUp' || e.key === 'w' || e.code === 'Space') jumpBlockPlayer();
+        }
+      });
+
+      window.addEventListener('keyup', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a') keysState.left = false;
+        if (e.key === 'ArrowRight' || e.key === 'd') keysState.right = false;
+      });
+
+      loadSettings();
+      initAdSense();
+      loadSession();
+      loadStore();
+      startSnakeGame();
+      resetBlockPlayer();
+      updateBlocksLoop();
+    })();
   </script>
 </body>
 </html>
