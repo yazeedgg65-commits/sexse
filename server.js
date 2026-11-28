@@ -15,7 +15,7 @@ app.use(express.urlencoded({ extended: true, limit: '15mb' }));
 app.use(
   cookieSession({
     name: 'sexse_session',
-    keys: [process.env.SESSION_SECRET || 'sexse-legendary-secret-key-2026'],
+    keys: [process.env.SESSION_SECRET || 'sexse-secret-key-2026'],
     maxAge: 7 * 24 * 60 * 60 * 1000,
     sameSite: 'lax',
     secure: process.env.NODE_ENV === 'production'
@@ -60,10 +60,9 @@ if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
     )
   );
 } else {
-  console.warn('⚠️ تنبيه: GOOGLE_CLIENT_ID أو GOOGLE_CLIENT_SECRET غير مضبوط.');
+  console.warn('تنبيه: GOOGLE_CLIENT_ID أو GOOGLE_CLIENT_SECRET غير مضبوط.');
 }
 
-// خريطة افتراضية للعبة المكعبات (10 صفوف × 14 عمود)
 const defaultGrid = [
   [0,0,0,0,0,0,0,0,0,0,0,0,0,0],
   [0,0,0,0,0,0,0,0,0,0,0,0,4,0],
