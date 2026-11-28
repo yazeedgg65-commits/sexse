@@ -3,54 +3,91 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>متجر sexse للألعاب وصانع الألعاب</title>
+  <title>متجر sexse • صانع الألعاب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=JetBrains+Mono:wght@500;700&family=Tajawal:wght@500;700;800&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
-      --bg: #0b1120;
-      --panel: #111827;
-      --panel-2: #1e293b;
-      --text: #f8fafc;
+      --bg: #070c17;
+      --surface: #0f172a;
+      --surface-2: #17223b;
+      --surface-3: #1e2d4d;
+      --text: #f1f5f9;
       --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
+      --primary: #38bdf8;
+      --primary-ink: #04121f;
+      --success: #22c55e;
+      --success-ink: #051b0c;
+      --warn: #f59e0b;
       --danger: #ef4444;
-      --border: rgba(255, 255, 255, 0.1);
-      --board-scale: 1;
+      --border: rgba(148, 163, 184, 0.16);
+      --font-family: "Cairo", "Tajawal", system-ui, sans-serif;
+      --font-size: 15px;
+      --line-height: 1.65;
+      --stage-scale: 1;
     }
 
-    body.light-theme {
-      --bg: #f1f5f9;
-      --panel: #ffffff;
-      --panel-2: #e2e8f0;
+    body.theme-light {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #e2e8f0;
       --text: #0f172a;
       --muted: #475569;
       --border: rgba(15, 23, 42, 0.12);
     }
 
+    body.theme-neon {
+      --bg: #070512;
+      --surface: #120d26;
+      --surface-2: #1b1438;
+      --surface-3: #261c4d;
+      --text: #f8fafc;
+      --muted: #a5b4fc;
+      --primary: #a855f7;
+      --primary-ink: #ffffff;
+      --success: #10b981;
+      --border: rgba(168, 85, 247, 0.25);
+    }
+
     * {
       box-sizing: border-box;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      font-family: var(--font-family);
+      line-height: var(--line-height);
     }
 
     body {
       margin: 0;
-      background: var(--bg);
+      font-size: var(--font-size);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(34, 197, 94, 0.07), transparent 34%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
     }
 
-    header {
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    body.theme-light .topbar {
+      background: rgba(255, 255, 255, 0.88);
     }
 
     .brand {
@@ -58,93 +95,99 @@
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
     }
 
-    .brand-badge {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #05101c;
-      padding: 4px 10px;
+    .pill {
+      background: linear-gradient(135deg, var(--primary), var(--success));
+      color: var(--primary-ink);
+      padding: 2px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.75rem;
+      font-weight: 800;
     }
 
-    .nav-actions {
+    .top-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
       align-items: center;
+      gap: 8px;
     }
 
-    button, .btn-link {
+    button,
+    .btn {
       border: 1px solid var(--border);
-      background: var(--panel-2);
+      background: var(--surface-2);
       color: var(--text);
-      padding: 9px 14px;
-      border-radius: 10px;
+      padding: 8px 13px;
+      border-radius: 11px;
       cursor: pointer;
-      font-weight: 600;
-      font-size: 0.9rem;
+      font-weight: 700;
+      font-size: 0.88rem;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      transition: 0.15s ease;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
     }
 
-    button:hover, .btn-link:hover {
+    button:hover,
+    .btn:hover {
       transform: translateY(-1px);
-      filter: brightness(1.06);
+      background: var(--surface-3);
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: #061322;
-      border: none;
+      background: var(--primary);
+      color: var(--primary-ink);
+      border-color: transparent;
     }
 
     .btn-success {
-      background: var(--accent-2);
-      color: #051b0d;
-      border: none;
+      background: var(--success);
+      color: var(--success-ink);
+      border-color: transparent;
     }
 
     .btn-google {
       background: #ffffff;
-      color: #111827;
-      border: none;
+      color: #0f172a;
+      border-color: #cbd5e1;
     }
 
-    .user-chip {
-      display: flex;
+    .user-badge {
+      display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--panel-2);
-      padding: 5px 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px 4px 6px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
+      font-weight: 700;
     }
 
-    .user-chip img {
+    .user-badge img {
       width: 24px;
       height: 24px;
       border-radius: 50%;
       object-fit: cover;
     }
 
-    .container {
-      max-width: 1160px;
-      margin: 20px auto;
-      padding: 0 16px 40px;
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
     }
 
-    /* إعلانات خفيفة ولطيفة */
-    .soft-ad {
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.12), rgba(34, 197, 94, 0.12));
-      border: 1px dashed rgba(56, 189, 248, 0.45);
+    /* إعلان خفيف ولطيف */
+    .ad-card {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.1), rgba(34, 197, 94, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.28);
       border-radius: 14px;
       padding: 10px 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -152,18 +195,19 @@
       font-size: 0.88rem;
     }
 
-    .soft-ad.hidden {
+    .ad-card.hidden {
       display: none;
     }
 
-    .ad-tag {
-      background: rgba(56, 189, 248, 0.22);
-      color: var(--accent);
+    .ad-badge {
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--primary);
       padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      margin-left: 6px;
+      border-radius: 7px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      margin-left: 8px;
+      white-space: nowrap;
     }
 
     .tabs {
@@ -173,36 +217,95 @@
       flex-wrap: wrap;
     }
 
-    .tab-btn.active {
-      background: var(--accent);
-      color: #061322;
+    .tab.active {
+      background: var(--primary);
+      color: var(--primary-ink);
       border-color: transparent;
     }
 
-    .section {
+    .panel-view {
       display: none;
     }
 
-    .section.active {
+    .panel-view.active {
       display: block;
     }
 
-    .grid-2 {
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+    }
+
+    .grid-store {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .game-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .game-cover {
+      height: 138px;
+      background: var(--surface-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-weight: 700;
+      overflow: hidden;
+    }
+
+    .game-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .game-info {
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      background: var(--surface-3);
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .builder-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 1.05fr) minmax(320px, 1fr);
       gap: 18px;
     }
 
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-    }
-
-    .card h3 {
-      margin-top: 0;
-      margin-bottom: 12px;
+    @media (max-width: 860px) {
+      .builder-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .field {
@@ -211,461 +314,595 @@
 
     .field label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
+      font-weight: 700;
       color: var(--muted);
       margin-bottom: 5px;
     }
 
     input[type="text"],
     input[type="number"],
-    input[type="range"],
+    input[type="file"],
     select {
       width: 100%;
       padding: 9px 11px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1px solid var(--border);
-      background: var(--panel-2);
+      background: var(--surface-2);
       color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
     }
 
     input[type="color"] {
       width: 100%;
       height: 38px;
-      border: none;
-      border-radius: 8px;
-      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
       cursor: pointer;
+      padding: 2px;
     }
 
-    .commands-box {
+    .two-col {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .cmd-switches {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
+      margin: 12px 0;
+    }
+
+    .cmd-toggle {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .cmd-guide {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
       margin-top: 10px;
     }
 
-    .cmd-chip {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.82rem;
-    }
-
-    .canvas-wrap {
+    .stage-box {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      transform: scale(var(--board-scale));
+      transform: scale(var(--stage-scale));
       transform-origin: top center;
     }
 
+    .hud-bar {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
     canvas {
-      border-radius: 14px;
+      border-radius: 15px;
       border: 2px solid var(--border);
       max-width: 100%;
-      background: #0f172a;
     }
 
-    .games-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 14px;
-    }
-
-    .game-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
+    .pad-grid {
       display: flex;
-      flex-direction: column;
-    }
-
-    .game-thumb {
-      width: 100%;
-      height: 130px;
-      object-fit: cover;
-      background: var(--panel-2);
-      display: flex;
-      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       justify-content: center;
-      color: var(--muted);
-      font-size: 0.9rem;
     }
 
-    .game-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .game-body {
-      padding: 12px;
-      flex: 1;
+    .lock-card {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 15px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .lock-banner {
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    .status-msg.err {
+      color: var(--danger);
     }
 
     /* نافذة الإعدادات المرتبة */
-    .modal-backdrop {
+    .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 50;
+      z-index: 60;
     }
 
-    .modal-backdrop.open {
+    .drawer-backdrop.open {
       display: flex;
     }
 
-    .modal {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 18px;
+    .settings-modal {
       width: 100%;
-      max-width: 520px;
+      max-width: 620px;
       max-height: 88vh;
       overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
       padding: 20px;
     }
 
-    .settings-group {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-    }
-
-    .settings-group h4 {
-      margin: 0 0 10px;
-      color: var(--accent);
-    }
-
-    .row-between {
+    .modal-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .s-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .s-tab.active {
+      background: var(--primary);
+      color: var(--primary-ink);
+      border-color: transparent;
+    }
+
+    .s-pane {
+      display: none;
+    }
+
+    .s-pane.active {
+      display: block;
+    }
+
+    .s-row {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .s-row-col {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 13px;
       margin-bottom: 10px;
     }
 
-    .msg-status {
-      font-size: 0.88rem;
+    .font-preview {
       margin-top: 8px;
-      color: var(--accent-2);
-    }
-
-    .msg-error {
-      color: var(--danger);
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--surface-3);
+      font-size: 0.92rem;
     }
   </style>
 </head>
 <body>
-  <header>
+  <header class="topbar">
     <div class="brand">
       <span>متجر sexse</span>
-      <span class="brand-badge">صانع الألعاب</span>
+      <span class="pill">v3.0</span>
     </div>
 
-    <div class="nav-actions" id="authArea">
-      <a class="btn-link btn-google" href="/auth/google">دخول عبر Google</a>
-      <button onclick="openSettings()"> الإعدادات</button>
+    <div class="top-actions" id="authBox">
+      <a class="btn btn-google" href="/auth/google">دخول عبر Google</a>
+      <button onclick="openSettingsModal()"> الإعدادات</button>
     </div>
   </header>
 
-  <div class="container">
-    <!-- إعلان لطيف 1 -->
-    <div class="soft-ad" id="topAd">
+  <main class="wrap">
+    <div class="ad-card" id="adTop">
       <div>
-        <span class="ad-tag">إعلان لطيف</span>
-        <span>جرّب لعبة الثعبان الكلاسيكية أو اصنع لعبتك الخاصة وارفع صورتها من ملفات جهازك!</span>
+        <span class="ad-badge">إعلان لطيف</span>
+        <span>اصنع لعبتك بعقبات ووقت ومضاعف نقاط، وارفع صورتها من ملفاتك مباشرة!</span>
       </div>
-      <button onclick="hideAd('topAd')">✕</button>
+      <button onclick="closeAd('adTop')">إخفاء</button>
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('storeTab', this)"> المتجر</button>
-      <button class="tab-btn" onclick="switchTab('snakeTab', this)"> لعبة الثعبان</button>
-      <button class="tab-btn" onclick="switchTab('builderTab', this)"> صانع الألعاب</button>
+      <button class="tab active" onclick="showMainTab('tabStore', this)"> المتجر</button>
+      <button class="tab" onclick="showMainTab('tabSnake', this)"> لعبة الثعبان</button>
+      <button class="tab" onclick="showMainTab('tabBuilder', this)"> صانع الألعاب</button>
     </div>
 
-    <!-- قسم المتجر -->
-    <section id="storeTab" class="section active">
-      <div class="card" style="margin-bottom: 18px;">
-        <h3>الألعاب المتاحة في المتجر</h3>
-        <div class="games-list" id="gamesList"></div>
-      </div>
-
-      <!-- إعلان لطيف 2 -->
-      <div class="soft-ad" id="bottomAd">
-        <div>
-          <span class="ad-tag">نصيحة إعلانية</span>
-          <span>يمكنك إخفاء أو إظهار الإعلانات الخفيفة متى شئت من داخل نافذة الإعدادات.</span>
-        </div>
-        <button onclick="hideAd('bottomAd')">✕</button>
-      </div>
-    </section>
-
-    <!-- قسم لعبة الثعبان -->
-    <section id="snakeTab" class="section">
+    <!-- المتجر -->
+    <section id="tabStore" class="panel-view active">
       <div class="card">
-        <div class="row-between">
-          <h3> لعبة الثعبان</h3>
-          <div>النقاط: <strong id="snakeScore">0</strong></div>
+        <h2 style="margin-top:0; margin-bottom:14px;">الألعاب المتاحة</h2>
+        <div class="grid-store" id="storeGrid"></div>
+      </div>
+
+      <div class="ad-card" id="adBottom" style="margin-top:16px; margin-bottom:0;">
+        <div>
+          <span class="ad-badge">إعلان خفيف</span>
+          <span>غيّر نوع الخط وحجمه وألوان الواجهة بسهولة من قسم الخطوط في الإعدادات.</span>
         </div>
-        <div class="canvas-wrap">
-          <canvas id="snakeCanvas" width="360" height="360"></canvas>
-          <div>
-            <button class="btn-primary" onclick="startSnake()">إعادة تشغيل الثعبان</button>
+        <button onclick="closeAd('adBottom')">إخفاء</button>
+      </div>
+    </section>
+
+    <!-- لعبة الثعبان -->
+    <section id="tabSnake" class="panel-view">
+      <div class="card">
+        <div class="stage-box">
+          <div class="hud-bar">
+            <span> الثعبان</span>
+            <span>النقاط: <strong id="snakeScoreTxt">0</strong></span>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
-            <button onclick="setSnakeDir(0,-1)"> أعلى</button>
-            <button onclick="setSnakeDir(0,1)"> أسفل</button>
-            <button onclick="setSnakeDir(-1,0)"> يسار</button>
-            <button onclick="setSnakeDir(1,0)"> يمين</button>
+          <canvas id="snakeCanvas" width="380" height="360"></canvas>
+          <div class="pad-grid">
+            <button class="btn-primary" onclick="initSnake()"> إعادة تشغيل</button>
+            <button onclick="changeSnakeDir(0,-1)"> أعلى</button>
+            <button onclick="changeSnakeDir(0,1)"> أسفل</button>
+            <button onclick="changeSnakeDir(-1,0)"> يسار</button>
+            <button onclick="changeSnakeDir(1,0)"> يمين</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- قسم صانع الألعاب -->
-    <section id="builderTab" class="section">
-      <div class="lock-banner" id="loginRequiredBox">
-        <strong> صنع ونشر الألعاب يتطلب حساب Google</strong>
-        <p style="margin: 6px 0 10px; color: var(--muted);">
-          سجّل دخولك بحساب Google لتفعيل أوامر صنع اللعبة وحفظ لعبتك بصورتها المرفوعة من ملفاتك.
-        </p>
-        <a class="btn-link btn-google" href="/auth/google">تسجيل الدخول عبر Google الآن</a>
+    <!-- صانع الألعاب -->
+    <section id="tabBuilder" class="panel-view">
+      <div class="lock-card" id="authLockBanner">
+        <div>
+          <strong> تسجيل الدخول بحساب Google مطلوب لصنع وحفظ الألعاب</strong>
+          <div style="color:var(--muted); font-size:0.86rem;">
+            يمكنك تجربة الأوامر في المعاينة، ولكن الحفظ والنشر في المتجر يتطلب حساب Google.
+          </div>
+        </div>
+        <a class="btn btn-google" href="/auth/google">دخول بحساب Google</a>
       </div>
 
-      <div class="grid-2">
+      <div class="builder-grid">
         <div class="card">
-          <h3>أوامر صنع اللعبة</h3>
+          <h2 style="margin-top:0; margin-bottom:12px;">أوامر صنع اللعبة</h2>
 
           <div class="field">
-            <label>1. اسم اللعبة</label>
-            <input type="text" id="gameTitle" placeholder="مثال: مغامرة الصحراء" />
+            <label>اسم اللعبة</label>
+            <input type="text" id="bTitle" placeholder="مثال: سباق النجوم" />
           </div>
 
           <div class="field">
-            <label>2. صورة اللعبة من ملفات جهازك (بدون رابط)</label>
-            <input type="file" id="gameFileInput" accept="image/*" onchange="handleFileUpload(event)" />
-            <div id="filePreviewBox" style="margin-top: 8px; display: none;">
-              <img id="filePreviewImg" alt="معاينة الصورة" style="max-width: 140px; max-height: 90px; border-radius: 10px; border: 1px solid var(--border);" />
+            <label>صورة اللعبة من ملفات جهازك (بدون رابط)</label>
+            <input type="file" id="bImageFile" accept="image/*" onchange="onPickImage(event)" />
+            <div id="bImagePreviewWrap" style="display:none; margin-top:8px;">
+              <img id="bImagePreview" alt="معاينة الصورة" style="max-height:95px; border-radius:10px; border:1px solid var(--border);" />
             </div>
           </div>
 
-          <div class="field">
-            <label>3. أمر ميكانيكية اللعب</label>
-            <select id="gameMechanic">
-              <option value="collect">أمر جمع النجوم (Collect Stars)</option>
-              <option value="dash">أمر الاندفاع السريع (Quick Dash)</option>
-              <option value="shield">أمر درع الحماية (Shield Mode)</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label>4. تصنيف اللعبة</label>
-            <select id="gameGenre">
-              <option value="أركيد">أركيد</option>
-              <option value="مغامرة">مغامرة</option>
-              <option value="سرعة">سرعة</option>
-              <option value="تحدي">تحدي</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label>5. أمر سرعة الحركة: <span id="speedVal">5</span></label>
-            <input type="range" id="gameSpeed" min="2" max="10" value="5" oninput="document.getElementById('speedVal').textContent = this.value" />
-          </div>
-
-          <div class="field">
-            <label>6. أمر هدف الفوز (عدد النقاط المطلوبة)</label>
-            <input type="number" id="gameTarget" min="1" max="200" value="10" />
-          </div>
-
-          <div class="grid-2" style="gap: 10px;">
+          <div class="two-col">
             <div class="field">
-              <label>7. لون اللاعب</label>
-              <input type="color" id="playerColor" value="#22c55e" />
+              <label>التصنيف</label>
+              <select id="bGenre">
+                <option value="أكشن">أكشن</option>
+                <option value="أركيد">أركيد</option>
+                <option value="مغامرة">مغامرة</option>
+                <option value="تحدي">تحدي</option>
+              </select>
             </div>
             <div class="field">
-              <label>8. لون الخلفية</label>
-              <input type="color" id="bgColor" value="#0f172a" />
+              <label>هدف الفوز (نقاط)</label>
+              <input type="number" id="bTarget" min="1" max="300" value="10" />
             </div>
           </div>
 
-          <div class="commands-box">
-            <div class="cmd-chip"> أمر تحريك: الأسهم أو أزرار اللمس</div>
-            <div class="cmd-chip"> أمر تسريع: ضغط زر المسافة (Space)</div>
-            <div class="cmd-chip"> أمر فوز: الوصول لهدف النقاط</div>
-            <div class="cmd-chip"> أمر إعادة: إعادة ضبط الجولة تلقائياً</div>
+          <div class="two-col">
+            <div class="field">
+              <label>وقت الجولة (ثانية)</label>
+              <input type="number" id="bTime" min="15" max="180" value="45" />
+            </div>
+            <div class="field">
+              <label>عدد العقبات: <strong id="bObsVal">3</strong></label>
+              <input type="range" id="bObs" min="0" max="8" value="3" oninput="document.getElementById('bObsVal').textContent=this.value" />
+            </div>
           </div>
 
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
-            <button class="btn-primary" onclick="testCustomGame()"> تشغيل تجربة اللعبة</button>
-            <button class="btn-success" id="saveGameBtn" onclick="publishGame()"> حفظ ونشر في المتجر</button>
+          <div class="field">
+            <label>سرعة الحركة: <strong id="bSpeedVal">6</strong></label>
+            <input type="range" id="bSpeed" min="2" max="10" value="6" oninput="document.getElementById('bSpeedVal').textContent=this.value" />
           </div>
 
-          <div id="builderMsg" class="msg-status"></div>
+          <div class="two-col">
+            <div class="field">
+              <label>لون اللاعب</label>
+              <input type="color" id="bPlayerColor" value="#22c55e" />
+            </div>
+            <div class="field">
+              <label>لون ساحة اللعب</label>
+              <input type="color" id="bBgColor" value="#0b1324" />
+            </div>
+          </div>
+
+          <div class="cmd-switches">
+            <label class="cmd-toggle">
+              <span>أمر الجاذبية والقفز</span>
+              <input type="checkbox" id="bGravity" />
+            </label>
+            <label class="cmd-toggle">
+              <span>أمر مضاعف النقاط (2x)</span>
+              <input type="checkbox" id="bDoublePts" />
+            </label>
+          </div>
+
+          <div class="cmd-guide">
+            <strong>أوامر التحكم داخل اللعبة:</strong> الأسهم أو WASD للتحريك، <strong>Space</strong> للاندفاع السريع، وتجنّب العقبات الحمراء المتحركة قبل انتهاء الوقت.
+          </div>
+
+          <div class="pad-grid" style="margin-top:14px; justify-content:flex-start;">
+            <button class="btn-primary" onclick="startCustomBuilderGame()"> تشغيل اللعبة الآن</button>
+            <button class="btn-success" onclick="saveCustomGame()"> نشر اللعبة في المتجر</button>
+          </div>
+
+          <div id="builderStatus" class="status-msg"></div>
         </div>
 
         <div class="card">
-          <h3>معاينة وتشغيل اللعبة المصنوعة</h3>
-          <div class="canvas-wrap">
-            <div class="row-between" style="width:100%; max-width:360px;">
-              <span>نقاط التجربة: <strong id="customScore">0</strong></span>
-              <span>الهدف: <strong id="customTargetLabel">10</strong></span>
+          <h2 style="margin-top:0; margin-bottom:12px;">ساحة اللعب الحية</h2>
+          <div class="stage-box">
+            <div class="hud-bar">
+              <span>النقاط: <strong id="cScoreTxt">0</strong> / <span id="cTargetTxt">10</span></span>
+              <span>الوقت: <strong id="cTimeTxt">45</strong>s</span>
             </div>
-            <canvas id="customCanvas" width="360" height="320"></canvas>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
-              <button onclick="moveCustom(0,-1)"> أعلى</button>
-              <button onclick="moveCustom(0,1)"> أسفل</button>
-              <button onclick="moveCustom(-1,0)"> يسار</button>
-              <button onclick="moveCustom(1,0)"> يمين</button>
-              <button onclick="triggerDash()"> أمر اندفاع</button>
+            <canvas id="customCanvas" width="380" height="330"></canvas>
+            <div class="pad-grid">
+              <button onclick="stepCustom(0,-1)"> أعلى</button>
+              <button onclick="stepCustom(0,1)"> أسفل</button>
+              <button onclick="stepCustom(-1,0)"> يسار</button>
+              <button onclick="stepCustom(1,0)"> يمين</button>
+              <button class="btn-primary" onclick="stepCustom(1,0,2.3)"> اندفاع</button>
             </div>
           </div>
         </div>
       </div>
     </section>
-  </div>
+  </main>
 
   <!-- نافذة الإعدادات المرتبة -->
-  <div class="modal-backdrop" id="settingsModal">
-    <div class="modal">
-      <div class="row-between" style="margin-bottom: 14px;">
-        <h3 style="margin:0;"> إعدادات الموقع والتجربة</h3>
-        <button onclick="closeSettings()">✕</button>
+  <div class="drawer-backdrop" id="settingsBackdrop">
+    <div class="settings-modal">
+      <div class="modal-head">
+        <h3 style="margin:0;"> الإعدادات</h3>
+        <button onclick="closeSettingsModal()">✕</button>
       </div>
 
-      <div class="settings-group">
-        <h4>المظهر والعرض</h4>
-        <div class="row-between">
-          <span>الوضع النهاري الفاتح</span>
-          <input type="checkbox" id="lightThemeToggle" onchange="applySettings()" />
+      <div class="s-tabs">
+        <button class="s-tab active" onclick="switchSTab('sFont', this)"> الخط والمظهر</button>
+        <button class="s-tab" onclick="switchSTab('sPlay', this)"> اللعب والصوت</button>
+        <button class="s-tab" onclick="switchSTab('sAds', this)"> الإعلانات</button>
+        <button class="s-tab" onclick="switchSTab('sAccount', this)"> الحساب</button>
+      </div>
+
+      <!-- تبويب الخط والمظهر -->
+      <div id="sFont" class="s-pane active">
+        <div class="s-row-col">
+          <label style="display:block; font-weight:700; margin-bottom:6px;">نوع خط الموقع</label>
+          <select id="setFontFamily" onchange="applyAllSettings()">
+            <option value='"Cairo", "Tajawal", sans-serif'>خط كايرو (Cairo - حديث وواضح)</option>
+            <option value='"Tajawal", "Cairo", sans-serif'>خط تجوال (Tajawal - ناعم ومرتب)</option>
+            <option value='"JetBrains Mono", monospace'>خط تقني برمجي (JetBrains Mono)</option>
+            <option value='system-ui, -apple-system, sans-serif'>خط النظام الافتراضي</option>
+          </select>
+          <div class="font-preview" id="fontSample">
+            معاينة الخط: متجر sexse لصناعة ولعب الألعاب 123 ABC
+          </div>
         </div>
-        <div class="field">
-          <label>حجم لوحة اللعب: <span id="scaleLabel">100%</span></label>
-          <input type="range" id="boardScaleInput" min="80" max="115" value="100" oninput="applySettings()" />
+
+        <div class="s-row-col">
+          <label style="display:block; font-weight:700; margin-bottom:6px;">
+            حجم الخط: <strong id="setFontSizeLabel">15px</strong>
+          </label>
+          <input type="range" id="setFontSize" min="13" max="20" value="15" oninput="applyAllSettings()" />
+        </div>
+
+        <div class="s-row-col">
+          <label style="display:block; font-weight:700; margin-bottom:6px;">
+            تباعد الأسطر: <strong id="setLineHeightLabel">1.65</strong>
+          </label>
+          <input type="range" id="setLineHeight" min="1.3" max="2.1" step="0.05" value="1.65" oninput="applyAllSettings()" />
+        </div>
+
+        <div class="s-row">
+          <span>نمط الألوان</span>
+          <select id="setTheme" style="width:auto;" onchange="applyAllSettings()">
+            <option value="dark">داكن أزرق</option>
+            <option value="neon">نيون بنفسجي</option>
+            <option value="light">نهاري فاتح</option>
+          </select>
         </div>
       </div>
 
-      <div class="settings-group">
-        <h4>الصوت والإعلانات</h4>
-        <div class="row-between">
-          <span>مؤثرات صوتية خفيفة عند جمع النقاط</span>
-          <input type="checkbox" id="soundToggle" checked onchange="applySettings()" />
+      <!-- تبويب اللعب والصوت -->
+      <div id="sPlay" class="s-pane">
+        <div class="s-row">
+          <span>مؤثرات صوتية أثناء اللعب</span>
+          <input type="checkbox" id="setSound" checked onchange="applyAllSettings()" />
         </div>
-        <div class="row-between">
+        <div class="s-row-col">
+          <label style="display:block; font-weight:700; margin-bottom:6px;">
+            حجم ساحة اللعب: <strong id="setScaleLabel">100%</strong>
+          </label>
+          <input type="range" id="setStageScale" min="80" max="110" value="100" oninput="applyAllSettings()" />
+        </div>
+      </div>
+
+      <!-- تبويب الإعلانات -->
+      <div id="sAds" class="s-pane">
+        <div class="s-row">
           <span>إظهار الإعلانات الخفيفة واللطيفة</span>
-          <input type="checkbox" id="adsToggle" checked onchange="applySettings()" />
+          <input type="checkbox" id="setShowAds" checked onchange="applyAllSettings()" />
+        </div>
+        <button onclick="restoreAds()">إظهار جميع الإعلانات المخفية</button>
+      </div>
+
+      <!-- تبويب الحساب -->
+      <div id="sAccount" class="s-pane">
+        <div class="s-row-col">
+          <div id="setAccountStatus" style="font-weight:700; margin-bottom:8px;">غير مسجل الدخول</div>
+          <div id="setAccountActions"></div>
         </div>
       </div>
 
-      <div class="settings-group" style="border-bottom:none; margin-bottom:0;">
-        <h4>الحساب والبيانات</h4>
-        <div id="settingsAccountInfo" style="color: var(--muted); font-size: 0.9rem; margin-bottom: 10px;">
-          غير مسجل الدخول
-        </div>
-        <button onclick="resetSettings()">استعادة الإعدادات الافتراضية</button>
+      <div style="display:flex; justify-content:space-between; gap:8px; margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+        <button onclick="resetAllSettings()">↺ استعادة الافتراضي</button>
+        <button class="btn-primary" onclick="closeSettingsModal()">تم</button>
       </div>
     </div>
   </div>
 
   <script>
-    let currentUser = null;
-    let uploadedCoverDataUrl = '';
+    let userProfile = null;
+    let uploadedFileData = '';
 
-    // --- إدارة التبويبات ---
-    function switchTab(tabId, btn) {
-      document.querySelectorAll('.section').forEach((s) => s.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-      if (btn) btn.classList.add('active');
+    // --- التبويبات الرئيسية ---
+    function showMainTab(id, el) {
+      document.querySelectorAll('.panel-view').forEach((v) => v.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach((t) => t.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (el) el.classList.add('active');
     }
 
-    // --- الإعلانات اللطيفة ---
-    function hideAd(id) {
+    // --- الإعلانات ---
+    function closeAd(id) {
       const el = document.getElementById(id);
       if (el) el.classList.add('hidden');
     }
 
+    function restoreAds() {
+      document.getElementById('setShowAds').checked = true;
+      document.querySelectorAll('.ad-card').forEach((a) => a.classList.remove('hidden'));
+      applyAllSettings();
+    }
+
     // --- نافذة الإعدادات ---
-    function openSettings() {
-      document.getElementById('settingsModal').classList.add('open');
+    function openSettingsModal() {
+      document.getElementById('settingsBackdrop').classList.add('open');
     }
 
-    function closeSettings() {
-      document.getElementById('settingsModal').classList.remove('open');
+    function closeSettingsModal() {
+      document.getElementById('settingsBackdrop').classList.remove('open');
     }
 
-    function applySettings() {
-      const isLight = document.getElementById('lightThemeToggle').checked;
-      const scalePct = Number(document.getElementById('boardScaleInput').value) || 100;
-      const showAds = document.getElementById('adsToggle').checked;
-      const soundOn = document.getElementById('soundToggle').checked;
+    function switchSTab(paneId, btn) {
+      document.querySelectorAll('.s-pane').forEach((p) => p.classList.remove('active'));
+      document.querySelectorAll('.s-tab').forEach((b) => b.classList.remove('active'));
+      document.getElementById(paneId).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
 
-      document.body.classList.toggle('light-theme', isLight);
-      document.documentElement.style.setProperty('--board-scale', (scalePct / 100).toFixed(2));
-      document.getElementById('scaleLabel').textContent = scalePct + '%';
+    function applyAllSettings() {
+      const fontFamily = document.getElementById('setFontFamily').value;
+      const fontSize = Number(document.getElementById('setFontSize').value) || 15;
+      const lineHeight = Number(document.getElementById('setLineHeight').value) || 1.65;
+      const theme = document.getElementById('setTheme').value;
+      const sound = document.getElementById('setSound').checked;
+      const stageScale = Number(document.getElementById('setStageScale').value) || 100;
+      const showAds = document.getElementById('setShowAds').checked;
 
-      document.querySelectorAll('.soft-ad').forEach((ad) => {
+      document.documentElement.style.setProperty('--font-family', fontFamily);
+      document.documentElement.style.setProperty('--font-size', fontSize + 'px');
+      document.documentElement.style.setProperty('--line-height', String(lineHeight));
+      document.documentElement.style.setProperty('--stage-scale', (stageScale / 100).toFixed(2));
+
+      document.body.classList.remove('theme-light', 'theme-neon');
+      if (theme === 'light') document.body.classList.add('theme-light');
+      if (theme === 'neon') document.body.classList.add('theme-neon');
+
+      document.getElementById('setFontSizeLabel').textContent = fontSize + 'px';
+      document.getElementById('setLineHeightLabel').textContent = lineHeight.toFixed(2);
+      document.getElementById('setScaleLabel').textContent = stageScale + '%';
+
+      document.querySelectorAll('.ad-card').forEach((ad) => {
         ad.classList.toggle('hidden', !showAds);
       });
 
       localStorage.setItem(
-        'sexse_settings',
-        JSON.stringify({ isLight, scalePct, showAds, soundOn })
+        'sexse_v3_settings',
+        JSON.stringify({ fontFamily, fontSize, lineHeight, theme, sound, stageScale, showAds })
       );
     }
 
-    function loadSettings() {
+    function loadSavedSettings() {
       try {
-        const saved = JSON.parse(localStorage.getItem('sexse_settings') || '{}');
-        if (typeof saved.isLight === 'boolean') {
-          document.getElementById('lightThemeToggle').checked = saved.isLight;
-        }
-        if (typeof saved.scalePct === 'number') {
-          document.getElementById('boardScaleInput').value = saved.scalePct;
-        }
-        if (typeof saved.adsToggle === 'boolean' || typeof saved.showAds === 'boolean') {
-          document.getElementById('adsToggle').checked = saved.showAds !== false;
-        }
-        if (typeof saved.soundOn === 'boolean') {
-          document.getElementById('soundToggle').checked = saved.soundOn;
-        }
-        applySettings();
+        const s = JSON.parse(localStorage.getItem('sexse_v3_settings') || '{}');
+        if (s.fontFamily) document.getElementById('setFontFamily').value = s.fontFamily;
+        if (s.fontSize) document.getElementById('setFontSize').value = s.fontSize;
+        if (s.lineHeight) document.getElementById('setLineHeight').value = s.lineHeight;
+        if (s.theme) document.getElementById('setTheme').value = s.theme;
+        if (typeof s.sound === 'boolean') document.getElementById('setSound').checked = s.sound;
+        if (s.stageScale) document.getElementById('setStageScale').value = s.stageScale;
+        if (typeof s.showAds === 'boolean') document.getElementById('setShowAds').checked = s.showAds;
       } catch (_) {}
+      applyAllSettings();
     }
 
-    function resetSettings() {
-      localStorage.removeItem('sexse_settings');
-      document.getElementById('lightThemeToggle').checked = false;
-      document.getElementById('boardScaleInput').value = 100;
-      document.getElementById('adsToggle').checked = true;
-      document.getElementById('soundToggle').checked = true;
-      applySettings();
+    function resetAllSettings() {
+      localStorage.removeItem('sexse_v3_settings');
+      document.getElementById('setFontFamily').value = '"Cairo", "Tajawal", sans-serif';
+      document.getElementById('setFontSize').value = 15;
+      document.getElementById('setLineHeight').value = 1.65;
+      document.getElementById('setTheme').value = 'dark';
+      document.getElementById('setSound').checked = true;
+      document.getElementById('setStageScale').value = 100;
+      document.getElementById('setShowAds').checked = true;
+      applyAllSettings();
     }
 
-    function playBeep(freq = 520) {
-      const soundOn = document.getElementById('soundToggle').checked;
-      if (!soundOn) return;
+    function beep(freq = 600) {
+      if (!document.getElementById('setSound').checked) return;
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = ctx.createOscillator();
@@ -678,349 +915,411 @@
         setTimeout(() => {
           osc.stop();
           ctx.close();
-        }, 90);
+        }, 85);
       } catch (_) {}
     }
 
-    // --- حالة المستخدم وحساب Google ---
-    async function checkAuth() {
+    // --- حساب Google ---
+    async function fetchSession() {
       try {
-        const res = await fetch('/api/me');
-        const data = await res.json();
-        currentUser = data.loggedIn ? data.user : null;
+        const r = await fetch('/api/me');
+        const d = await r.json();
+        userProfile = d.loggedIn ? d.user : null;
       } catch (_) {
-        currentUser = null;
+        userProfile = null;
       }
-      renderAuthUI();
+      renderAuthState();
     }
 
-    function renderAuthUI() {
-      const authArea = document.getElementById('authArea');
-      const lockBox = document.getElementById('loginRequiredBox');
-      const accInfo = document.getElementById('settingsAccountInfo');
+    function renderAuthState() {
+      const box = document.getElementById('authBox');
+      const banner = document.getElementById('authLockBanner');
+      const sStatus = document.getElementById('setAccountStatus');
+      const sActions = document.getElementById('setAccountActions');
 
-      if (currentUser) {
-        authArea.innerHTML = `
-          <div class="user-chip">
-            ${currentUser.avatar ? `<img src="${currentUser.avatar}" alt="avatar" />` : ''}
-            <span>${currentUser.name}</span>
+      if (userProfile) {
+        box.innerHTML = `
+          <div class="user-badge">
+            ${userProfile.avatar ? `<img src="${userProfile.avatar}" alt="avatar" />` : ''}
+            <span>${userProfile.name}</span>
           </div>
-          <a class="btn-link" href="/auth/logout">خروج</a>
-          <button onclick="openSettings()"> الإعدادات</button>
+          <a class="btn" href="/auth/logout">خروج</a>
+          <button onclick="openSettingsModal()"> الإعدادات</button>
         `;
-        lockBox.style.display = 'none';
-        accInfo.textContent = `مسجل الدخول: ${currentUser.name} (${currentUser.email || 'Google'})`;
+        banner.style.display = 'none';
+        sStatus.textContent = `مسجل الدخول: ${userProfile.name} (${userProfile.email || 'Google'})`;
+        sActions.innerHTML = `<a class="btn" href="/auth/logout">تسجيل الخروج</a>`;
       } else {
-        authArea.innerHTML = `
-          <a class="btn-link btn-google" href="/auth/google">دخول عبر Google</a>
-          <button onclick="openSettings()"> الإعدادات</button>
+        box.innerHTML = `
+          <a class="btn btn-google" href="/auth/google">دخول عبر Google</a>
+          <button onclick="openSettingsModal()"> الإعدادات</button>
         `;
-        lockBox.style.display = 'block';
-        accInfo.textContent = 'غير مسجل الدخول — سجّل بحساب Google لصنع ونشر الألعاب.';
+        banner.style.display = 'flex';
+        sStatus.textContent = 'غير مسجل الدخول حالياً';
+        sActions.innerHTML = `<a class="btn btn-google" href="/auth/google">تسجيل الدخول عبر Google</a>`;
       }
     }
 
-    // --- رفع صورة من الملفات ---
-    function handleFileUpload(event) {
-      const file = event.target.files && event.target.files[0];
+    // --- رفع الصورة من الملفات ---
+    function onPickImage(e) {
+      const file = e.target.files && e.target.files[0];
       if (!file) return;
-
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = (ev) => {
         const img = new Image();
         img.onload = () => {
-          // ضغط الصورة تلقائياً لضمان خفة الحفظ
-          const canvas = document.createElement('canvas');
-          const maxW = 480;
-          const scale = Math.min(1, maxW / img.width);
-          canvas.width = Math.max(1, Math.round(img.width * scale));
-          canvas.height = Math.max(1, Math.round(img.height * scale));
-          const c = canvas.getContext('2d');
-          c.drawImage(img, 0, 0, canvas.width, canvas.height);
-          uploadedCoverDataUrl = canvas.toDataURL('image/jpeg', 0.8);
-
-          const previewBox = document.getElementById('filePreviewBox');
-          const previewImg = document.getElementById('filePreviewImg');
-          previewImg.src = uploadedCoverDataUrl;
-          previewBox.style.display = 'block';
+          const cv = document.createElement('canvas');
+          const maxW = 500;
+          const sc = Math.min(1, maxW / img.width);
+          cv.width = Math.max(1, Math.round(img.width * sc));
+          cv.height = Math.max(1, Math.round(img.height * sc));
+          cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+          uploadedFileData = cv.toDataURL('image/jpeg', 0.82);
+          document.getElementById('bImagePreview').src = uploadedFileData;
+          document.getElementById('bImagePreviewWrap').style.display = 'block';
         };
-        img.src = e.target.result;
+        img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     }
 
     // --- المتجر ---
-    async function loadGames() {
-      const listEl = document.getElementById('gamesList');
+    async function loadStoreGames() {
+      const grid = document.getElementById('storeGrid');
       try {
-        const res = await fetch('/api/games');
-        const data = await res.json();
-        const games = data.games || [];
+        const r = await fetch('/api/games');
+        const d = await r.json();
+        const games = d.games || [];
 
-        listEl.innerHTML = games
+        grid.innerHTML = games
           .map(
             (g) => `
-          <div class="game-card">
-            <div class="game-thumb">
+          <div class="game-box">
+            <div class="game-cover">
               ${
                 g.coverImage
                   ? `<img src="${g.coverImage}" alt="${g.title}" />`
-                  : `<span>${g.genre} • هدف ${g.targetScore}</span>`
+                  : `<span>${g.title}</span>`
               }
             </div>
-            <div class="game-body">
+            <div class="game-info">
               <div>
                 <strong>${g.title}</strong>
-                <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">
-                  بواسطة: ${g.author}
+                <div style="font-size:0.8rem; color:var(--muted); margin-top:3px;">بواسطة ${g.author}</div>
+                <div class="meta-tags">
+                  <span class="tag">${g.genre}</span>
+                  <span class="tag">هدف ${g.targetScore}</span>
+                  <span class="tag">${g.timeLimit || 45}ث</span>
+                  ${g.doublePoints ? '<span class="tag">2x نقاط</span>' : ''}
                 </div>
               </div>
-              <button class="btn-primary" onclick='playFromStore(${JSON.stringify(g)})'>
-                 لعب الآن
-              </button>
+              <button class="btn-primary" onclick='launchGame(${JSON.stringify(g)})'> لعب الآن</button>
             </div>
           </div>
         `
           )
           .join('');
       } catch (_) {
-        listEl.innerHTML = '<p>تعذر تحميل قائمة الألعاب.</p>';
+        grid.innerHTML = '<p>تعذر تحميل المتجر.</p>';
       }
     }
 
-    function playFromStore(game) {
-      if (game.id === 'snake-classic') {
-        const snakeBtn = document.querySelectorAll('.tab-btn')[1];
-        switchTab('snakeTab', snakeBtn);
-        startSnake();
+    function launchGame(g) {
+      if (g.id === 'snake-classic') {
+        showMainTab('tabSnake', document.querySelectorAll('.tab')[1]);
+        initSnake();
         return;
       }
-      document.getElementById('gameTitle').value = game.title;
-      document.getElementById('gameGenre').value = game.genre || 'أركيد';
-      document.getElementById('gameSpeed').value = game.speed || 5;
-      document.getElementById('speedVal').textContent = game.speed || 5;
-      document.getElementById('gameTarget').value = game.targetScore || 10;
-      document.getElementById('playerColor').value = game.playerColor || '#22c55e';
-      document.getElementById('bgColor').value = game.bgColor || '#0f172a';
-      document.getElementById('gameMechanic').value = game.mechanic || 'collect';
-      uploadedCoverDataUrl = game.coverImage || '';
+      document.getElementById('bTitle').value = g.title;
+      document.getElementById('bGenre').value = g.genre || 'أكشن';
+      document.getElementById('bTarget').value = g.targetScore || 10;
+      document.getElementById('bTime').value = g.timeLimit || 45;
+      document.getElementById('bObs').value = g.obstaclesCount ?? 3;
+      document.getElementById('bObsVal').textContent = String(g.obstaclesCount ?? 3);
+      document.getElementById('bSpeed').value = g.speed || 6;
+      document.getElementById('bSpeedVal').textContent = String(g.speed || 6);
+      document.getElementById('bPlayerColor').value = g.playerColor || '#22c55e';
+      document.getElementById('bBgColor').value = g.bgColor || '#0b1324';
+      document.getElementById('bGravity').checked = Boolean(g.gravityMode);
+      document.getElementById('bDoublePts').checked = Boolean(g.doublePoints);
+      uploadedFileData = g.coverImage || '';
 
-      const builderBtn = document.querySelectorAll('.tab-btn')[2];
-      switchTab('builderTab', builderBtn);
-      testCustomGame();
+      showMainTab('tabBuilder', document.querySelectorAll('.tab')[2]);
+      startCustomBuilderGame();
     }
 
-    // --- حفظ لعبة جديدة (يتطلب حساب Google) ---
-    async function publishGame() {
-      const msgEl = document.getElementById('builderMsg');
-      msgEl.className = 'msg-status';
+    async function saveCustomGame() {
+      const st = document.getElementById('builderStatus');
+      st.className = 'status-msg';
 
-      if (!currentUser) {
-        msgEl.className = 'msg-status msg-error';
-        msgEl.textContent = 'يجب تسجيل الدخول بحساب Google أولاً لنشر اللعبة.';
+      if (!userProfile) {
+        st.className = 'status-msg err';
+        st.textContent = 'سجّل دخولك بحساب Google أولاً لنشر اللعبة.';
         return;
       }
 
       const payload = {
-        title: document.getElementById('gameTitle').value,
-        genre: document.getElementById('gameGenre').value,
-        speed: Number(document.getElementById('gameSpeed').value),
-        targetScore: Number(document.getElementById('gameTarget').value),
-        playerColor: document.getElementById('playerColor').value,
-        bgColor: document.getElementById('bgColor').value,
-        mechanic: document.getElementById('gameMechanic').value,
-        coverImage: uploadedCoverDataUrl
+        title: document.getElementById('bTitle').value,
+        genre: document.getElementById('bGenre').value,
+        targetScore: Number(document.getElementById('bTarget').value),
+        timeLimit: Number(document.getElementById('bTime').value),
+        obstaclesCount: Number(document.getElementById('bObs').value),
+        speed: Number(document.getElementById('bSpeed').value),
+        playerColor: document.getElementById('bPlayerColor').value,
+        bgColor: document.getElementById('bBgColor').value,
+        gravityMode: document.getElementById('bGravity').checked,
+        doublePoints: document.getElementById('bDoublePts').checked,
+        coverImage: uploadedFileData
       };
 
-      const res = await fetch('/api/games', {
+      const r = await fetch('/api/games', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-      const data = await res.json();
+      const d = await r.json();
 
-      if (!res.ok) {
-        msgEl.className = 'msg-status msg-error';
-        msgEl.textContent = data.error || 'حدث خطأ أثناء حفظ اللعبة.';
+      if (!r.ok) {
+        st.className = 'status-msg err';
+        st.textContent = d.error || 'تعذر حفظ اللعبة.';
         return;
       }
 
-      msgEl.textContent = `تم نشر "${data.game.title}" في المتجر بنجاح!`;
-      loadGames();
+      st.textContent = `تم نشر "${d.game.title}" بنجاح!`;
+      loadStoreGames();
     }
 
     // --- لعبة الثعبان ---
-    const sCanvas = document.getElementById('snakeCanvas');
-    const sCtx = sCanvas.getContext('2d');
-    const gridSize = 20;
-    let snake = [{ x: 8, y: 8 }];
-    let snakeDir = { x: 1, y: 0 };
-    let food = { x: 12, y: 8 };
-    let snakeScore = 0;
-    let snakeTimer = null;
+    const snCv = document.getElementById('snakeCanvas');
+    const snCtx = snCv.getContext('2d');
+    const cell = 20;
+    let snBody = [];
+    let snDir = { x: 1, y: 0 };
+    let snFood = { x: 10, y: 9 };
+    let snPts = 0;
+    let snLoop = null;
 
-    function randomFood() {
-      const cells = sCanvas.width / gridSize;
+    function randCell() {
       return {
-        x: Math.floor(Math.random() * cells),
-        y: Math.floor(Math.random() * cells)
+        x: Math.floor(Math.random() * (snCv.width / cell)),
+        y: Math.floor(Math.random() * (snCv.height / cell))
       };
     }
 
-    function setSnakeDir(x, y) {
-      if (snakeDir.x === -x && snakeDir.y === -y) return;
-      snakeDir = { x, y };
+    function changeSnakeDir(x, y) {
+      if (snDir.x === -x && snDir.y === -y) return;
+      snDir = { x, y };
     }
 
-    function startSnake() {
-      clearInterval(snakeTimer);
-      snake = [{ x: 8, y: 8 }];
-      snakeDir = { x: 1, y: 0 };
-      food = randomFood();
-      snakeScore = 0;
-      document.getElementById('snakeScore').textContent = '0';
+    function initSnake() {
+      clearInterval(snLoop);
+      snBody = [{ x: 7, y: 9 }, { x: 6, y: 9 }];
+      snDir = { x: 1, y: 0 };
+      snFood = randCell();
+      snPts = 0;
+      document.getElementById('snakeScoreTxt').textContent = '0';
 
-      snakeTimer = setInterval(() => {
-        const head = { x: snake[0].x + snakeDir.x, y: snake[0].y + snakeDir.y };
-        const cells = sCanvas.width / gridSize;
+      snLoop = setInterval(() => {
+        const head = { x: snBody[0].x + snDir.x, y: snBody[0].y + snDir.y };
+        const cols = snCv.width / cell;
+        const rows = snCv.height / cell;
 
-        if (head.x < 0 || head.y < 0 || head.x >= cells || head.y >= cells) {
-          startSnake();
+        if (head.x < 0 || head.y < 0 || head.x >= cols || head.y >= rows) {
+          initSnake();
           return;
         }
-        if (snake.some((seg) => seg.x === head.x && seg.y === head.y)) {
-          startSnake();
+        if (snBody.some((p) => p.x === head.x && p.y === head.y)) {
+          initSnake();
           return;
         }
 
-        snake.unshift(head);
-        if (head.x === food.x && head.y === food.y) {
-          snakeScore += 1;
-          document.getElementById('snakeScore').textContent = String(snakeScore);
-          playBeep(640);
-          food = randomFood();
+        snBody.unshift(head);
+        if (head.x === snFood.x && head.y === snFood.y) {
+          snPts += 1;
+          document.getElementById('snakeScoreTxt').textContent = String(snPts);
+          beep(680);
+          snFood = randCell();
         } else {
-          snake.pop();
+          snBody.pop();
         }
 
-        sCtx.fillStyle = '#0f172a';
-        sCtx.fillRect(0, 0, sCanvas.width, sCanvas.height);
+        snCtx.fillStyle = '#0b1324';
+        snCtx.fillRect(0, 0, snCv.width, snCv.height);
 
-        sCtx.fillStyle = '#ef4444';
-        sCtx.fillRect(food.x * gridSize, food.y * gridSize, gridSize - 2, gridSize - 2);
+        snCtx.fillStyle = '#ef4444';
+        snCtx.beginPath();
+        snCtx.arc(snFood.x * cell + cell / 2, snFood.y * cell + cell / 2, cell * 0.42, 0, Math.PI * 2);
+        snCtx.fill();
 
-        sCtx.fillStyle = '#22c55e';
-        snake.forEach((seg, idx) => {
-          sCtx.globalAlpha = idx === 0 ? 1 : 0.82;
-          sCtx.fillRect(seg.x * gridSize, seg.y * gridSize, gridSize - 2, gridSize - 2);
+        snBody.forEach((p, i) => {
+          snCtx.fillStyle = i === 0 ? '#4ade80' : '#22c55e';
+          snCtx.fillRect(p.x * cell + 1, p.y * cell + 1, cell - 2, cell - 2);
         });
-        sCtx.globalAlpha = 1;
-      }, 130);
+      }, 125);
     }
 
-    // --- تجربة اللعبة المصنوعة ---
-    const cCanvas = document.getElementById('customCanvas');
-    const cCtx = cCanvas.getContext('2d');
-    let customState = {
-      x: 160,
-      y: 140,
-      starX: 240,
-      starY: 100,
+    // --- صانع الألعاب الحي (عقبات + وقت + مضاعف نقاط + جاذبية) ---
+    const cuCv = document.getElementById('customCanvas');
+    const cuCtx = cuCv.getContext('2d');
+    let cu = {
+      px: 60,
+      py: 160,
+      sx: 270,
+      sy: 120,
       score: 0,
       target: 10,
+      timeLeft: 45,
       speed: 12,
+      gravity: false,
+      doublePts: false,
       playerColor: '#22c55e',
-      bgColor: '#0f172a',
-      title: 'لعبتي'
+      bgColor: '#0b1324',
+      obstacles: []
     };
+    let cuClock = null;
+    let cuAnim = null;
 
-    function testCustomGame() {
-      customState.target = Math.max(1, Number(document.getElementById('gameTarget').value) || 10);
-      customState.speed = 6 + Number(document.getElementById('gameSpeed').value || 5) * 2;
-      customState.playerColor = document.getElementById('playerColor').value;
-      customState.bgColor = document.getElementById('bgColor').value;
-      customState.title = document.getElementById('gameTitle').value || 'لعبتي';
-      customState.score = 0;
-      customState.x = 160;
-      customState.y = 140;
-      placeStar();
-      document.getElementById('customScore').textContent = '0';
-      document.getElementById('customTargetLabel').textContent = String(customState.target);
-      drawCustomGame();
+    function makeObstacles(count) {
+      const list = [];
+      for (let i = 0; i < count; i++) {
+        list.push({
+          x: 110 + ((i * 55) % 210),
+          y: 35 + ((i * 68) % 240),
+          w: 22,
+          h: 22,
+          vy: (i % 2 === 0 ? 1 : -1) * 1.4
+        });
+      }
+      return list;
     }
 
-    function placeStar() {
-      customState.starX = 30 + Math.floor(Math.random() * (cCanvas.width - 60));
-      customState.starY = 30 + Math.floor(Math.random() * (cCanvas.height - 60));
+    function relocateStar() {
+      cu.sx = 35 + Math.floor(Math.random() * (cuCv.width - 70));
+      cu.sy = 35 + Math.floor(Math.random() * (cuCv.height - 70));
     }
 
-    function moveCustom(dx, dy, mult = 1) {
-      customState.x = Math.max(
-        15,
-        Math.min(cCanvas.width - 15, customState.x + dx * customState.speed * mult)
-      );
-      customState.y = Math.max(
-        15,
-        Math.min(cCanvas.height - 15, customState.y + dy * customState.speed * mult)
-      );
+    function startCustomBuilderGame() {
+      clearInterval(cuClock);
+      cancelAnimationFrame(cuAnim);
 
-      const dist = Math.hypot(customState.x - customState.starX, customState.y - customState.starY);
-      if (dist < 24) {
-        customState.score += 1;
-        document.getElementById('customScore').textContent = String(customState.score);
-        playBeep(740);
-        placeStar();
+      cu.target = Math.max(1, Number(document.getElementById('bTarget').value) || 10);
+      cu.timeLeft = Math.max(10, Number(document.getElementById('bTime').value) || 45);
+      cu.speed = 6 + Number(document.getElementById('bSpeed').value || 6) * 2;
+      cu.playerColor = document.getElementById('bPlayerColor').value;
+      cu.bgColor = document.getElementById('bBgColor').value;
+      cu.gravity = document.getElementById('bGravity').checked;
+      cu.doublePts = document.getElementById('bDoublePts').checked;
+      cu.obstacles = makeObstacles(Number(document.getElementById('bObs').value) || 0);
+      cu.score = 0;
+      cu.px = 55;
+      cu.py = 160;
+      relocateStar();
 
-        if (customState.score >= customState.target) {
-          alert(` مبروك! حققت هدف الفوز (${customState.target} نقاط) في "${customState.title}"`);
-          customState.score = 0;
-          document.getElementById('customScore').textContent = '0';
+      document.getElementById('cScoreTxt').textContent = '0';
+      document.getElementById('cTargetTxt').textContent = String(cu.target);
+      document.getElementById('cTimeTxt').textContent = String(cu.timeLeft);
+
+      cuClock = setInterval(() => {
+        cu.timeLeft -= 1;
+        document.getElementById('cTimeTxt').textContent = String(Math.max(0, cu.timeLeft));
+        if (cu.timeLeft <= 0) {
+          alert(' انتهى الوقت! أعد التشغيل للمحاولة مرة أخرى.');
+          startCustomBuilderGame();
+        }
+      }, 1000);
+
+      function frame() {
+        if (cu.gravity) {
+          cu.py = Math.min(cuCv.height - 16, cu.py + 1.3);
+        }
+
+        cu.obstacles.forEach((ob) => {
+          ob.y += ob.vy;
+          if (ob.y < 12 || ob.y + ob.h > cuCv.height - 12) ob.vy *= -1;
+
+          const hit =
+            cu.px + 12 > ob.x &&
+            cu.px - 12 < ob.x + ob.w &&
+            cu.py + 12 > ob.y &&
+            cu.py - 12 < ob.y + ob.h;
+
+          if (hit) {
+            beep(240);
+            cu.px = 55;
+            cu.py = 160;
+            cu.score = Math.max(0, cu.score - 1);
+            document.getElementById('cScoreTxt').textContent = String(cu.score);
+          }
+        });
+
+        renderCustomCanvas();
+        cuAnim = requestAnimationFrame(frame);
+      }
+
+      cuAnim = requestAnimationFrame(frame);
+    }
+
+    function stepCustom(dx, dy, mult = 1) {
+      cu.px = Math.max(16, Math.min(cuCv.width - 16, cu.px + dx * cu.speed * mult));
+      cu.py = Math.max(16, Math.min(cuCv.height - 16, cu.py + dy * cu.speed * mult));
+
+      if (Math.hypot(cu.px - cu.sx, cu.py - cu.sy) < 25) {
+        cu.score += cu.doublePts ? 2 : 1;
+        document.getElementById('cScoreTxt').textContent = String(cu.score);
+        beep(780);
+        relocateStar();
+
+        if (cu.score >= cu.target) {
+          alert(` فزت! وصلت إلى ${cu.score} نقطة.`);
+          startCustomBuilderGame();
         }
       }
-      drawCustomGame();
+      renderCustomCanvas();
     }
 
-    function triggerDash() {
-      moveCustom(1, 0, 2.2);
-    }
+    function renderCustomCanvas() {
+      cuCtx.fillStyle = cu.bgColor;
+      cuCtx.fillRect(0, 0, cuCv.width, cuCv.height);
 
-    function drawCustomGame() {
-      cCtx.fillStyle = customState.bgColor;
-      cCtx.fillRect(0, 0, cCanvas.width, cCanvas.height);
+      // عقبات
+      cuCtx.fillStyle = '#ef4444';
+      cu.obstacles.forEach((ob) => {
+        cuCtx.fillRect(ob.x, ob.y, ob.w, ob.h);
+      });
 
-      // نجمة الهدف
-      cCtx.fillStyle = '#facc15';
-      cCtx.beginPath();
-      cCtx.arc(customState.starX, customState.starY, 9, 0, Math.PI * 2);
-      cCtx.fill();
+      // هدف
+      cuCtx.fillStyle = '#facc15';
+      cuCtx.beginPath();
+      cuCtx.arc(cu.sx, cu.sy, 9, 0, Math.PI * 2);
+      cuCtx.fill();
 
-      // اللاعب
-      cCtx.fillStyle = customState.playerColor;
-      cCtx.beginPath();
-      cCtx.arc(customState.x, customState.y, 13, 0, Math.PI * 2);
-      cCtx.fill();
+      // لاعب
+      cuCtx.fillStyle = cu.playerColor;
+      cuCtx.beginPath();
+      cuCtx.arc(cu.px, cu.py, 13, 0, Math.PI * 2);
+      cuCtx.fill();
     }
 
     window.addEventListener('keydown', (e) => {
-      if (document.getElementById('snakeTab').classList.contains('active')) {
-        if (e.key === 'ArrowUp' || e.key === 'w') setSnakeDir(0, -1);
-        if (e.key === 'ArrowDown' || e.key === 's') setSnakeDir(0, 1);
-        if (e.key === 'ArrowLeft' || e.key === 'a') setSnakeDir(-1, 0);
-        if (e.key === 'ArrowRight' || e.key === 'd') setSnakeDir(1, 0);
-      } else if (document.getElementById('builderTab').classList.contains('active')) {
-        if (e.key === 'ArrowUp' || e.key === 'w') moveCustom(0, -1);
-        if (e.key === 'ArrowDown' || e.key === 's') moveCustom(0, 1);
-        if (e.key === 'ArrowLeft' || e.key === 'a') moveCustom(-1, 0);
-        if (e.key === 'ArrowRight' || e.key === 'd') moveCustom(1, 0);
-        if (e.code === 'Space') triggerDash();
+      if (document.getElementById('tabSnake').classList.contains('active')) {
+        if (e.key === 'ArrowUp' || e.key === 'w') changeSnakeDir(0, -1);
+        if (e.key === 'ArrowDown' || e.key === 's') changeSnakeDir(0, 1);
+        if (e.key === 'ArrowLeft' || e.key === 'a') changeSnakeDir(-1, 0);
+        if (e.key === 'ArrowRight' || e.key === 'd') changeSnakeDir(1, 0);
+      } else if (document.getElementById('tabBuilder').classList.contains('active')) {
+        if (e.key === 'ArrowUp' || e.key === 'w') stepCustom(0, -1);
+        if (e.key === 'ArrowDown' || e.key === 's') stepCustom(0, 1);
+        if (e.key === 'ArrowLeft' || e.key === 'a') stepCustom(-1, 0);
+        if (e.key === 'ArrowRight' || e.key === 'd') stepCustom(1, 0);
+        if (e.code === 'Space') stepCustom(1, 0, 2.3);
       }
     });
 
-    loadSettings();
-    checkAuth();
-    loadGames();
-    startSnake();
-    drawCustomGame();
+    loadSavedSettings();
+    fetchSession();
+    loadStoreGames();
+    initSnake();
+    startCustomBuilderGame();
   </script>
 </body>
 </html>
