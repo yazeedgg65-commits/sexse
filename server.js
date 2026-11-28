@@ -9,8 +9,8 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.set('trust proxy', 1);
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+app.use(express.json({ limit: '12mb' }));
+app.use(express.urlencoded({ extended: true, limit: '12mb' }));
 
 app.use(
   cookieSession({
@@ -22,7 +22,6 @@ app.use(
   })
 );
 
-// توافق مع cookie-session لـ Passport
 app.use((req, res, next) => {
   if (req.session && !req.session.regenerate) {
     req.session.regenerate = (cb) => cb();
@@ -36,13 +35,8 @@ app.use((req, res, next) => {
 app.use(passport.initialize());
 app.use(passport.session());
 
-passport.serializeUser((user, done) => {
-  done(null, user);
-});
-
-passport.deserializeUser((user, done) => {
-  done(null, user);
-});
+passport.serializeUser((user, done) => done(null, user));
+passport.deserializeUser((user, done) => done(null, user));
 
 if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
   passport.use(
@@ -54,23 +48,21 @@ if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
           process.env.CALLBACK_URL || 'https://sexse.onrender.com/auth/google/callback'
       },
       (accessToken, refreshToken, profile, done) => {
-        const user = {
+        done(null, {
           id: profile.id,
           name: profile.displayName || 'مستخدم Google',
           email:
             profile.emails && profile.emails[0] ? profile.emails[0].value : '',
           avatar:
             profile.photos && profile.photos[0] ? profile.photos[0].value : ''
-        };
-        return done(null, user);
+        });
       }
     )
   );
 } else {
-  console.warn('⚠️ تحذير: GOOGLE_CLIENT_ID أو GOOGLE_CLIENT_SECRET غير مضبوط في متغيرات البيئة.');
+  console.warn('⚠️ تنبيه: GOOGLE_CLIENT_ID أو GOOGLE_CLIENT_SECRET غير مضبوط.');
 }
 
-// تخزين الألعاب في الذاكرة (مع ألعاب جاهزة في المتجر)
 const gamesStore = [
   {
     id: 'snake-classic',
@@ -79,21 +71,27 @@ const gamesStore = [
     genre: 'أركيد',
     speed: 6,
     targetScore: 15,
+    timeLimit: 60,
+    obstaclesCount: 2,
+    gravityMode: false,
+    doublePoints: false,
     playerColor: '#22c55e',
-    bgColor: '#0f172a',
-    mechanic: 'collect',
+    bgColor: '#0b1324',
     coverImage: ''
   },
   {
-    id: 'star-catcher',
-    title: 'صائد النجوم السريع',
-    author: 'فريق التطوير',
-    genre: 'مغامرة',
+    id: 'neon-dash',
+    title: 'تحدي النجوم والعقبات',
+    author: 'فريق sexse',
+    genre: 'أكشن',
     speed: 7,
-    targetScore: 10,
+    targetScore: 12,
+    timeLimit: 45,
+    obstaclesCount: 4,
+    gravityMode: true,
+    doublePoints: true,
     playerColor: '#38bdf8',
-    bgColor: '#111827',
-    mechanic: 'dash',
+    bgColor: '#090d16',
     coverImage: ''
   }
 ];
@@ -103,26 +101,19 @@ function ensureAuthApi(req, res, next) {
     return next();
   }
   return res.status(401).json({
-    error: 'يجب تسجيل الدخول بحساب Google أولاً لصنع وحفظ لعبة.'
+    error: 'لازم تسجل دخول بحساب Google أولاً عشان تصنع وتحفظ لعبة.'
   });
 }
 
-// مسارات المصادقة عبر Google
 app.get(
   '/auth/google',
-  passport.authenticate('google', {
-    scope: ['profile', 'email']
-  })
+  passport.authenticate('google', { scope: ['profile', 'email'] })
 );
 
 app.get(
   '/auth/google/callback',
-  passport.authenticate('google', {
-    failureRedirect: '/?authError=1'
-  }),
-  (req, res) => {
-    res.redirect('/');
-  }
+  passport.authenticate('google', { failureRedirect: '/?authError=1' }),
+  (req, res) => res.redirect('/')
 );
 
 app.get('/auth/logout', (req, res) => {
@@ -139,7 +130,6 @@ app.get('/api/me', (req, res) => {
   return res.json({ loggedIn: false, user: null });
 });
 
-// مسارات الألعاب
 app.get('/api/games', (req, res) => {
   res.json({ games: gamesStore });
 });
@@ -150,9 +140,12 @@ app.post('/api/games', ensureAuthApi, (req, res) => {
     genre,
     speed,
     targetScore,
+    timeLimit,
+    obstaclesCount,
+    gravityMode,
+    doublePoints,
     playerColor,
     bgColor,
-    mechanic,
     coverImage
   } = req.body || {};
 
@@ -170,12 +163,15 @@ app.post('/api/games', ensureAuthApi, (req, res) => {
     title: String(title).trim().slice(0, 50),
     author: req.user.name || 'مستخدم Google',
     authorEmail: req.user.email || '',
-    genre: String(genre || 'أكشن ومرح').slice(0, 25),
-    speed: Math.min(10, Math.max(2, Number(speed) || 5)),
-    targetScore: Math.min(999, Math.max(1, Number(targetScore) || 10)),
+    genre: String(genre || 'أكشن').slice(0, 25),
+    speed: Math.min(10, Math.max(2, Number(speed) || 6)),
+    targetScore: Math.min(500, Math.max(1, Number(targetScore) || 10)),
+    timeLimit: Math.min(180, Math.max(15, Number(timeLimit) || 45)),
+    obstaclesCount: Math.min(10, Math.max(0, Number(obstaclesCount) || 3)),
+    gravityMode: Boolean(gravityMode),
+    doublePoints: Boolean(doublePoints),
     playerColor: /^#[0-9A-Fa-f]{6}$/.test(playerColor) ? playerColor : '#22c55e',
-    bgColor: /^#[0-9A-Fa-f]{6}$/.test(bgColor) ? bgColor : '#0f172a',
-    mechanic: ['collect', 'dash', 'shield'].includes(mechanic) ? mechanic : 'collect',
+    bgColor: /^#[0-9A-Fa-f]{6}$/.test(bgColor) ? bgColor : '#0b1324',
     coverImage: safeImage
   };
 
