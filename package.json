@@ -1,7 +1,7 @@
 {
   "name": "sexse-game-store",
-  "version": "3.0.0",
-  "description": "Game store with Snake, upgraded visual game builder, typography settings, and Google OAuth",
+  "version": "4.0.0",
+  "description": "Legendary Game Store with Block Level Editor, HTML Game Builder, IBM Plex Sans Arabic, and Google OAuth",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
