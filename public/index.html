@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متجر الألعاب وصانع الألعاب</title>
+  
+  <!-- خط IBM Plex Sans Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-2: #eef2f6;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06);
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b0f19;
+        --surface: #131a2a;
+        --surface-2: #1e293b;
+        --text: #f8fafc;
+        --text-muted: #94a3b8;
+        --border: #263349;
+        --primary: #3b82f6;
+        --primary-hover: #60a5fa;
+        --accent: #10b981;
+        --danger: #f87171;
+        --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #263349;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --accent: #10b981;
+      --danger: #f87171;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      min-height: 100vh;
+    }
+
+    /* الهيدر */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .logo span {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background-color: var(--primary-hover); transform: translateY(-1px); }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #fff;
+    }
+    .btn-accent:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .btn-ghost {
+      background-color: var(--surface-2);
+      color: var(--text);
+    }
+    .btn-ghost:hover { opacity: 0.85; }
+
+    .btn-danger {
+      background-color: var(--danger);
+      color: #fff;
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+      max-width: 1250px;
+      margin: 0 auto;
+      padding: 28px 20px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 { font-size: 1.9rem; margin-bottom: 8px; }
+    .hero p { color: var(--text-muted); font-size: 1.05rem; }
+
+    /* شبكة الألعاب */
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .game-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .game-card:hover { transform: translateY(-5px); }
+
+    .game-thumb {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      background: var(--surface-2);
+    }
+
+    .game-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--surface-2);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .game-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
+    .game-desc { color: var(--text-muted); font-size: 0.92rem; line-height: 1.5; margin-bottom: 16px; flex: 1; }
+
+    /* الأقسام المخفية والظاهرة */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* ================= محرك صنع الألعاب ================= */
+    .engine-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr 320px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .engine-layout { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h3 {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tool-btn {
+      width: 100%;
+      justify-content: flex-start;
+      margin-bottom: 8px;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .tool-btn:hover { background: var(--primary); color: #fff; }
+
+    /* منطقة العمل (Stage) */
+    .stage-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stage {
+      width: 100%;
+      height: 440px;
+      background: var(--surface-2);
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .stage-item {
+      position: absolute;
+      cursor: move;
+      padding: 4px;
+      border-radius: 8px;
+      transition: box-shadow 0.15s;
+    }
+    .stage-item.selected {
+      outline: 2px solid var(--primary);
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    /* نظام البلوكات */
+    .block-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .block-event { background: #f59e0b; }
+    .block-motion { background: #3b82f6; }
+    .block-action { background: #10b981; }
+
+    .block-item select, .block-item input {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: #fff;
+      padding: 3px 6px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+    .block-item select option { color: #000; }
+
+    /* النوافذ المنبثقة (Modals) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 550px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.92rem; }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    /* لعبة الثعبان وأزرار اللمس */
+    #snakeCanvas {
+      background: #0f172a;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+    }
+    .touch-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      gap: 8px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+    .touch-controls button {
+      height: 52px;
+      justify-content: center;
+      font-size: 1.2rem;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo" onclick="switchView('store')">
+       <span>متجر الألعاب العربي</span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-ghost" onclick="switchView('store')">المتجر</button>
+      <button class="btn-primary" onclick="switchView('engine')"> انشئ لعبتك</button>
+      <button class="btn-ghost" id="themeToggle" title="تغيير المظهر"></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ================= 1. واجهة المتجر ================= -->
+    <section id="view-store" class="view active">
+      <div class="hero">
+        <div>
+          <h1>اكتشف، العب، واصنع ألعابك مجاناً!</h1>
+          <p>العب ألعاباً مجانية مباشرة في المتصفح أو افتح محرك البلوكات لبرمجة لعبتك ونشرها للجميع.</p>
+        </div>
+        <button class="btn-accent" onclick="switchView('engine')"> ابدأ صناعة لعبتك الآن</button>
+      </div>
+
+      <h2 class="section-title"> الألعاب المتوفرة مجاناً</h2>
+      <div id="gamesGrid" class="games-grid">
+        <!-- يتم تحميل الألعاب هنا -->
+      </div>
+    </section>
+
+    <!-- ================= 2. واجهة محرك الألعاب ================= -->
+    <section id="view-engine" class="view">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px;">
+        <h2> محرك صنع الألعاب السهل</h2>
+        <div style="display:flex; gap:10px;">
+          <button class="btn-ghost" id="btnTestRun" onclick="togglePlayMode()"> تشغيل التجربة</button>
+          <button class="btn-accent" onclick="openPublishModal()"> نشر لعبتي</button>
+        </div>
+      </div>
+
+      <div class="engine-layout">
+        <!-- القائمة اليمنى: إضافة عناصر وحاجات -->
+        <div class="panel">
+          <h3> إضافة عناصر وحاجات</h3>
+          <button class="tool-btn" onclick="addStageItem('player')"> إضافة لاعب (كائن متحرك)</button>
+          <button class="tool-btn" onclick="addStageItem('coin')"> إضافة عملة / هدف</button>
+          <button class="tool-btn" onclick="addStageItem('enemy')"> إضافة عائق / وحش</button>
+          <button class="tool-btn" onclick="addStageItem('text')"> إضافة نص</button>
+          <button class="tool-btn" onclick="addStageItem('image')"> إضافة صورة (رابط)</button>
+          <button class="tool-btn" onclick="addStageItem('video')"> إضافة فيديو (رابط MP4)</button>
+          
+          <hr style="border:0; border-top:1px solid var(--border); margin:14px 0;">
+          <div id="itemProperties" style="font-size:0.9rem; color:var(--text-muted);">
+            اضغط على أي عنصر في الشاشة لتعديله أو حذفه.
+          </div>
+        </div>
+
+        <!-- الوسط: شاشة اللعبة -->
+        <div class="stage-wrapper">
+          <div class="panel" style="padding:10px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.9rem;">
+              <span id="engineStatus">وضع التصميم: اسحب العناصر لترتيبها</span>
+              <span>النقاط: <strong id="engineScore">0</strong></span>
+            </div>
+            <div id="engineStage" class="stage"></div>
+          </div>
+        </div>
+
+        <!-- اليسار: برمجة البلوكات -->
+        <div class="panel">
+          <h3> البرمجة بالبلوكات</h3>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">
+            اختر بلوك برمجي للتحكم في اللاعب والأحداث:
+          </p>
+
+          <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:14px;">
+            <button class="tool-btn" style="background:#3b82f6; color:#fff;" onclick="addBlock('move_arrows')"> تحريك اللاعب بالأسهم / اللمس</button>
+            <button class="tool-btn" style="background:#10b981; color:#fff;" onclick="addBlock('collect_coin')"> عند لمس العملة: زد النقاط +10</button>
+            <button class="tool-btn" style="background:#f59e0b; color:#fff;" onclick="addBlock('enemy_reset')"> عند لمس العائق: أعد البداية</button>
+            <button class="tool-btn" style="background:#8b5cf6; color:#fff;" onclick="addBlock('auto_patrol')"> تحريك العائق تلقائياً</button>
+          </div>
+
+          <h4>البلوكات المفعلة في لعبتك:</h4>
+          <div id="activeBlocksList" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= نافذة تشغيل الألعاب ================= -->
+  <div id="playModal" class="modal-backdrop">
+    <div class="modal" style="max-width:650px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 id="playModalTitle">تشغيل اللعبة</h3>
+        <button class="btn-danger" onclick="closePlayModal()">إغلاق ✖</button>
+      </div>
+      <div id="playModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ================= نافذة نشر اللعبة ================= -->
+  <div id="publishModal" class="modal-backdrop">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3> نشر لعبتك في المتجر</h3>
+        <button class="btn-ghost" onclick="closePublishModal()">✖</button>
+      </div>
+      <div class="form-group">
+        <label>اسم اللعبة *</label>
+        <input type="text" id="pubTitle" placeholder="مثال: مغامرة الفضاء" />
+      </div>
+      <div class="form-group">
+        <label>وصف اللعبة *</label>
+        <textarea id="pubDesc" rows="3" placeholder="اشرح للاعبين فكرة لعبتك وكيفية الفوز..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>صورة غلاف اللعبة (رابط صورة مباشر) *</label>
+        <input type="url" id="pubImage" placeholder="https://example.com/game-cover.jpg" />
+        <small style="color:var(--text-muted); display:block; margin-top:4px;">
+          أو اترك الرابط الافتراضي جاهزاً للتجربة السريعة.
+        </small>
+      </div>
+      <button class="btn-accent" style="width:100%; justify-content:center;" onclick="publishGame()">نشر الآن في المتجر</button>
+    </div>
+  </div>
+
+  <script>
+    // ================= 1. إدارة المظهر (فاتح / داكن تلقائي + يدوي) =================
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const isDarkSystem = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (!current) {
+        document.documentElement.setAttribute('data-theme', isDarkSystem ? 'light' : 'dark');
+      } else {
+        document.documentElement.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+      }
+    });
+
+    // ================= 2. التنقل بين الصفحات =================
+    function switchView(viewName) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + viewName).classList.add('active');
+      if (viewName === 'store') loadGames();
+      if (viewName === 'engine') renderStage();
+    }
+
+    // ================= 3. جلب وعرض ألعاب المتجر =================
+    let allGames = [];
+    async function loadGames() {
+      const grid = document.getElementById('gamesGrid');
+      grid.innerHTML = '<p>جاري تحميل الألعاب...</p>';
+      try {
+        const res = await fetch('/api/games');
+        allGames = await res.json();
+        grid.innerHTML = '';
+        allGames.forEach(game => {
+          const card = document.createElement('div');
+          card.className = 'game-card';
+          card.innerHTML = `
+            <img class="game-thumb" src="${game.image}" alt="${game.title}" onerror="this.src='https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80'">
+            <div class="game-body">
+              <span class="badge">${game.type === 'builtin-snake' ? 'لعبة أساسية • مجانية' : 'من صنع المجتمع • مجانية'}</span>
+              <div class="game-title">${game.title}</div>
+              <div class="game-desc">${game.description}</div>
+              <button class="btn-primary" style="width:100%; justify-content:center;" onclick="launchGame('${game.id}')"> العب الآن</button>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      } catch (e) {
+        grid.innerHTML = '<p>حدث خطأ في الاتصال بالسيرفر.</p>';
+      }
+    }
+
+    // ================= 4. تشغيل الألعاب (الثعبان أو ألعاب البلوكات) =================
+    let activeGameInterval = null;
+
+    function launchGame(gameId) {
+      const game = allGames.find(g => g.id === gameId);
+      if (!game) return;
+
+      document.getElementById('playModalTitle').textContent = game.title;
+      const content = document.getElementById('playModalContent');
+      document.getElementById('playModal').classList.add('open');
+
+      if (game.type === 'builtin-snake') {
+        startSnakeGame(content);
+      } else {
+        startCustomBlockGame(content, game.projectData);
+      }
+    }
+
+    function closePlayModal() {
+      document.getElementById('playModal').classList.remove('open');
+      if (activeGameInterval) clearInterval(activeGameInterval);
+      document.getElementById('playModalContent').innerHTML = '';
+    }
+
+    // --- لعبة الثعبان ---
+    function startSnakeGame(container) {
+      container.innerHTML = `
+        <div style="text-align:center; margin-bottom:10px; font-weight:700;">النقاط: <span id="snakeScore">0</span></div>
+        <canvas id="snakeCanvas" width="400" height="400"></canvas>
+        <div class="touch-controls">
+          <div></div>
+          <button onclick="setSnakeDir(0,-1)"></button>
+          <div></div>
+          <button onclick="setSnakeDir(-1,0)"></button>
+          <button onclick="setSnakeDir(0,1)"></button>
+          <button onclick="setSnakeDir(1,0)"></button>
+        </div>
+      `;
+
+      const canvas = document.getElementById('snakeCanvas');
+      const ctx = canvas.getContext('2d');
+      const gridSize = 20;
+      const tileCount = canvas.width / gridSize;
+
+      let snake = [{ x: 10, y: 10 }];
+      let food = { x: 15, y: 15 };
+      let dx = 1, dy = 0;
+      let score = 0;
+
+      window.setSnakeDir = (nx, ny) => {
+        if (nx !== -dx && ny !== -dy) { dx = nx; dy = ny; }
+      };
+
+      const keyHandler = (e) => {
+        if (e.key === 'ArrowUp') window.setSnakeDir(0, -1);
+        if (e.key === 'ArrowDown') window.setSnakeDir(0, 1);
+        if (e.key === 'ArrowLeft') window.setSnakeDir(-1, 0);
+        if (e.key === 'ArrowRight') window.setSnakeDir(1, 0);
+      };
+      window.addEventListener('keydown', keyHandler);
+
+      activeGameInterval = setInterval(() => {
+        const head = { x: snake[0].x + dx, y: snake[0].y + dy };
+
+        // اصطدام بالجدار أو النفس
+        if (head.x < 0 || head.x >= tileCount || head.y < 0 || head.y >= tileCount ||
+            snake.some(s => s.x === head.x && s.y === head.y)) {
+          snake = [{ x: 10, y: 10 }];
+          dx = 1; dy = 0;
+          score = 0;
+          document.getElementById('snakeScore').textContent = score;
+          return;
+        }
+
+        snake.unshift(head);
+
+        if (head.x === food.x && head.y === food.y) {
+          score += 10;
+          document.getElementById('snakeScore').textContent = score;
+          food = {
+            x: Math.floor(Math.random() * tileCount),
+            y: Math.floor(Math.random() * tileCount)
+          };
+        } else {
+          snake.pop();
+        }
+
+        // الرسم
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // التفاحة
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath();
+        ctx.arc(food.x * gridSize + 10, food.y * gridSize + 10, 8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // الثعبان
+        snake.forEach((part, idx) => {
+          ctx.fillStyle = idx === 0 ? '#10b981' : '#34d399';
+          ctx.fillRect(part.x * gridSize + 1, part.y * gridSize + 1, gridSize - 2, gridSize - 2);
+        });
+      }, 120);
+    }
+
+    // ================= 5. محرك صنع الألعاب بالبلوكات =================
+    let project = {
+      items: [
+        { id: 'item-1', type: 'player', x: 60, y: 180, content: '', size: 42 },
+        { id: 'item-2', type: 'coin', x: 260, y: 180, content: '', size: 36 },
+        { id: 'item-3', type: 'text', x: 140, y: 20, content: 'اجمع العملات!', size: 22 }
+      ],
+      blocks: ['move_arrows', 'collect_coin']
+    };
+
+    let selectedItemId = null;
+    let isPlayingEngine = false;
+    let engineLoop = null;
+    let engineScore = 0;
+
+    function addStageItem(type) {
+      if (isPlayingEngine) return alert('أوقف التشغيل أولاً للتعديل!');
+      const id = 'item-' + Date.now();
+      let item = { id, type, x: 100, y: 100, size: 36, content: '' };
+
+      if (type === 'player') item.content = '';
+      if (type === 'coin') item.content = '';
+      if (type === 'enemy') item.content = '';
+      if (type === 'text') {
+        const txt = prompt('اكتب النص الذي تريده:', 'مرحباً بكم في لعبتي');
+        if (!txt) return;
+        item.content = txt;
+        item.size = 22;
+      }
+      if (type === 'image') {
+        const url = prompt('ضع رابط الصورة المباشر (URL):', 'https://images.unsplash.com/photo-1614294148960-9aa74063db28?w=200');
+        if (!url) return;
+        item.content = url;
+        item.size = 90;
+      }
+      if (type === 'video') {
+        const url = prompt('ضع رابط الفيديو المباشر (MP4):', 'https://www.w3schools.com/html/mov_bbb.mp4');
+        if (!url) return;
+        item.content = url;
+        item.size = 160;
+      }
+
+      project.items.push(item);
+      selectedItemId = id;
+      renderStage();
+    }
+
+    function renderStage() {
+      const stage = document.getElementById('engineStage');
+      stage.innerHTML = '';
+
+      project.items.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'stage-item' + (item.id === selectedItemId && !isPlayingEngine ? ' selected' : '');
+        el.style.left = item.x + 'px';
+        el.style.top = item.y + 'px';
+        el.dataset.id = item.id;
+
+        if (item.type === 'player' || item.type === 'coin' || item.type === 'enemy') {
+          el.style.fontSize = item.size + 'px';
+          el.textContent = item.content;
+        } else if (item.type === 'text') {
+          el.style.fontSize = item.size + 'px';
+          el.style.fontWeight = '700';
+          el.textContent = item.content;
+        } else if (item.type === 'image') {
+          el.innerHTML = `<img src="${item.content}" style="width:${item.size}px; border-radius:8px; pointer-events:none;">`;
+        } else if (item.type === 'video') {
+          el.innerHTML = `<video src="${item.content}" width="${item.size}" autoplay loop muted playsinline style="border-radius:8px;"></video>`;
+        }
+
+        if (!isPlayingEngine) {
+          el.onmousedown = (e) => startDrag(e, item);
+          el.ontouchstart = (e) => startDrag(e.touches[0], item);
+        }
+
+        stage.appendChild(el);
+      });
+
+      renderProperties();
+      renderBlocks();
+    }
+
+    function startDrag(e, item) {
+      selectedItemId = item.id;
+      renderProperties();
+      const startX = e.clientX - item.x;
+      const startY = e.clientY - item.y;
+
+      const onMove = (ev) => {
+        const clientX = ev.touches ? ev.touches[0].clientX : ev.clientX;
+        const clientY = ev.touches ? ev.touches[0].clientY : ev.clientY;
+        item.x = Math.max(0, Math.min(500, clientX - startX));
+        item.y = Math.max(0, Math.min(390, clientY - startY));
+        renderStage();
+      };
+
+      const onUp = () => {
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('mouseup', onUp);
+        window.removeEventListener('touchmove', onMove);
+        window.removeEventListener('touchend', onUp);
+      };
+
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+      window.addEventListener('touchmove', onMove);
+      window.addEventListener('touchend', onUp);
+    }
+
+    function renderProperties() {
+      const box = document.getElementById('itemProperties');
+      const item = project.items.find(i => i.id === selectedItemId);
+      if (!item) {
+        box.innerHTML = 'اضغط على أي عنصر في الشاشة لتعديله أو حذفه.';
+        return;
+      }
+      box.innerHTML = `
+        <strong>خصائص العنصر المحدد:</strong><br><br>
+        <label>الحجم:</label>
+        <input type="range" min="16" max="250" value="${item.size}" oninput="updateItemSize(this.value)" style="width:100%; margin:6px 0 12px;">
+        <button class="btn-danger" style="width:100%; justify-content:center;" onclick="deleteSelectedItem()"> حذف العنصر</button>
+      `;
+    }
+
+    function updateItemSize(val) {
+      const item = project.items.find(i => i.id === selectedItemId);
+      if (item) { item.size = Number(val); renderStage(); }
+    }
+
+    function deleteSelectedItem() {
+      project.items = project.items.filter(i => i.id !== selectedItemId);
+      selectedItemId = null;
+      renderStage();
+    }
+
+    // --- إدارة البلوكات ---
+    const blockLabels = {
+      move_arrows: { text: ' تحريك اللاعب بالأسهم', cls: 'block-motion' },
+      collect_coin: { text: ' عند لمس العملة: +10 نقاط', cls: 'block-action' },
+      enemy_reset: { text: ' عند لمس العائق: إعادة البداية', cls: 'block-event' },
+      auto_patrol: { text: ' تحريك العائق تلقائياً', cls: 'block-motion' }
+    };
+
+    function addBlock(code) {
+      if (!project.blocks.includes(code)) {
+        project.blocks.push(code);
+        renderBlocks();
+      }
+    }
+
+    function removeBlock(code) {
+      project.blocks = project.blocks.filter(b => b !== code);
+      renderBlocks();
+    }
+
+    function renderBlocks() {
+      const list = document.getElementById('activeBlocksList');
+      list.innerHTML = '';
+      project.blocks.forEach(code => {
+        const info = blockLabels[code];
+        const div = document.createElement('div');
+        div.className = 'block-item ' + info.cls;
+        div.innerHTML = `
+          <span>${info.text}</span>
+          <button onclick="removeBlock('${code}')" style="background:rgba(0,0,0,0.25); color:#fff; padding:2px 8px;">✖</button>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    // --- تشغيل اللعبة داخل المحرك ---
+    let backupItems = null;
+    function togglePlayMode() {
+      const btn = document.getElementById('btnTestRun');
+      const status = document.getElementById('engineStatus');
+
+      if (!isPlayingEngine) {
+        isPlayingEngine = true;
+        backupItems = JSON.parse(JSON.stringify(project.items));
+        engineScore = 0;
+        document.getElementById('engineScore').textContent = '0';
+        btn.textContent = ' إيقاف التجربة';
+        status.textContent = 'وضع اللعب: استخدم أسهم الكيبورد للتحرك!';
+        runEnginePhysics(project.items, project.blocks, document.getElementById('engineStage'), (s) => {
+          document.getElementById('engineScore').textContent = s;
+        });
+      } else {
+        isPlayingEngine = false;
+        clearInterval(engineLoop);
+        project.items = backupItems;
+        btn.textContent = ' تشغيل التجربة';
+        status.textContent = 'وضع التصميم: اسحب العناصر لترتيبها';
+        renderStage();
+      }
+    }
+
+    function runEnginePhysics(items, blocks, stageEl, onScoreChange) {
+      const keys = {};
+      window.onkeydown = (e) => keys[e.key] = true;
+      window.onkeyup = (e) => keys[e.key] = false;
+      let score = 0;
+      let enemyDir = 1;
+
+      engineLoop = setInterval(() => {
+        const player = items.find(i => i.type === 'player');
+        if (player && blocks.includes('move_arrows')) {
+          if (keys['ArrowRight']) player.x += 5;
+          if (keys['ArrowLeft']) player.x -= 5;
+          if (keys['ArrowUp']) player.y -= 5;
+          if (keys['ArrowDown']) player.y += 5;
+        }
+
+        items.forEach(item => {
+          if (item.type === 'enemy' && blocks.includes('auto_patrol')) {
+            item.x += 3 * enemyDir;
+            if (item.x > 420 || item.x < 10) enemyDir *= -1;
+          }
+
+          if (player && item.type === 'coin' && blocks.includes('collect_coin')) {
+            if (Math.abs(player.x - item.x) < 35 && Math.abs(player.y - item.y) < 35) {
+              score += 10;
+              onScoreChange(score);
+              item.x = Math.floor(Math.random() * 380) + 20;
+              item.y = Math.floor(Math.random() * 320) + 20;
+            }
+          }
+
+          if (player && item.type === 'enemy' && blocks.includes('enemy_reset')) {
+            if (Math.abs(player.x - item.x) < 35 && Math.abs(player.y - item.y) < 35) {
+              player.x = 40;
+              player.y = 180;
+              score = 0;
+              onScoreChange(score);
+            }
+          }
+        });
+
+        // تحديث أماكن العناصر في DOM
+        items.forEach(item => {
+          const el = stageEl.querySelector(`[data-id="${item.id}"]`);
+          if (el) {
+            el.style.left = item.x + 'px';
+            el.style.top = item.y + 'px';
+          }
+        });
+      }, 30);
+    }
+
+    // --- تشغيل لعبة منشورة في المتجر ---
+    function startCustomBlockGame(container, savedProject) {
+      const cloned = JSON.parse(JSON.stringify(savedProject));
+      container.innerHTML = `
+        <div style="text-align:center; margin-bottom:10px; font-weight:700;">النقاط: <span id="customGameScore">0</span> | استخدم الأسهم للتحرك</div>
+        <div id="customPlayStage" class="stage" style="height:400px;"></div>
+      `;
+      const stage = document.getElementById('customPlayStage');
+      cloned.items.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'stage-item';
+        el.dataset.id = item.id;
+        el.style.left = item.x + 'px';
+        el.style.top = item.y + 'px';
+        if (['player', 'coin', 'enemy'].includes(item.type)) {
+          el.style.fontSize = item.size + 'px';
+          el.textContent = item.content;
+        } else if (item.type === 'text') {
+          el.style.fontSize = item.size + 'px';
+          el.style.fontWeight = '700';
+          el.textContent = item.content;
+        } else if (item.type === 'image') {
+          el.innerHTML = `<img src="${item.content}" style="width:${item.size}px; border-radius:8px;">`;
+        } else if (item.type === 'video') {
+          el.innerHTML = `<video src="${item.content}" width="${item.size}" autoplay loop muted playsinline style="border-radius:8px;"></video>`;
+        }
+        stage.appendChild(el);
+      });
+
+      runEnginePhysics(cloned.items, cloned.blocks, stage, (s) => {
+        document.getElementById('customGameScore').textContent = s;
+      });
+      activeGameInterval = engineLoop;
+    }
+
+    // ================= 6. نشر اللعبة للمتجر =================
+    function openPublishModal() {
+      if (isPlayingEngine) togglePlayMode();
+      document.getElementById('pubImage').value = 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80';
+      document.getElementById('publishModal').classList.add('open');
+    }
+
+    function closePublishModal() {
+      document.getElementById('publishModal').classList.remove('open');
+    }
+
+    async function publishGame() {
+      const title = document.getElementById('pubTitle').value;
+      const description = document.getElementById('pubDesc').value;
+      const image = document.getElementById('pubImage').value;
+
+      if (!title || !description || !image) {
+        return alert('يرجى تعبئة الاسم والوصف والصورة!');
+      }
+
+      try {
+        const res = await fetch('/api/games', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title,
+            description,
+            image,
+            projectData: project
+          })
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          alert(' تم نشر لعبتك بنجاح في المتجر!');
+          closePublishModal();
+          document.getElementById('pubTitle').value = '';
+          document.getElementById('pubDesc').value = '';
+          switchView('store');
+        } else {
+          alert(data.error || 'فشل النشر');
+        }
+      } catch (err) {
+        alert('حدث خطأ أثناء الاتصال بالسيرفر');
+      }
+    }
+
+    // تحميل الألعاب عند فتح الموقع
+    loadGames();
+  </script>
+</body>
+</html>
